@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>Table Booking Form</title>
+
+		<style>
+			:root{
+				--paper:#fffdfc;
+				--ink:#1f2b33;
+				--muted:#9aa6ad;
+				--accent:#2b7a78;
+				--card-w:720px;
+			}
+
+			/* BODY BACKGROUND */
+			body{
+				margin:0;
+				font-family:"Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+				background-image:url('https://images.unsplash.com/photo-1543353071-10c8ba85a904?fm=jpg&q=60&w=3000');
+				background-size:cover;
+				background-repeat:no-repeat;
+				background-position:center;
+				color:var(--ink);
+			}
+
+			/* HEADER */
+			header{
+				background:#1f2b33;
+				color:#fff;
+				padding:25px 95px;
+				display:flex;
+				justify-content:space-between;
+				align-items:center;
+			}
+
+			header img{
+				width:45px;
+				height:45px;
+				border-radius:50%;
+			}
+
+			nav a{
+				color:#fff;
+				margin:0 12px;
+				text-decoration:none;
+				font-weight:500;
+			}
+
+			/* MAIN CONTAINER (this creates space below header) */
+			main{
+				display:flex;
+				justify-content:center;
+				padding:40px 20px;   /* ✅ pushes form below header */
+			}
+
+			/* FORM CARD */
+			.paper{
+				width:min(var(--card-w),96vw);
+				background:black;
+				border:6px solid black;
+				box-shadow:0 6px 18px rgba(20,30,40,0.08);
+				padding:28px 34px;
+				border-radius:10px;
+			}
+
+			/* TITLE */
+			h1.title{
+				font-size:26px;
+				letter-spacing:1px;
+				text-align:center;
+				margin-bottom:20px;
+				background:#fff;
+				display:inline-block;
+				padding:6px 14px;
+				border-radius:20px;
+			}
+
+			/* FORM */
+			.field-row{
+				display:flex;
+				gap:18px;
+				margin:14px 0;
+				align-items:center;
+			}
+
+			label{
+				width:140px;
+				color:white;
+				text-decoration:underline;
+			}
+
+			.line-input{
+				flex:1;
+				border:none;
+				border-bottom:2px solid white;
+				background:transparent;
+				padding:10px;
+				color:white;
+				font-size:15px;
+				outline:none;
+			}
+
+			.small{
+				max-width:220px;
+			}
+
+			.reserve-wrap{
+				text-align:center;
+				margin-top:30px;
+			}
+
+			.reserve-btn{
+				padding:14px 34px;
+				font-size:18px;
+				border:none;
+				border-radius:28px;
+				background:yellow;
+				color:red;
+				cursor:pointer;
+			}
+
+			/* RESPONSIVE */
+			@media(max-width:640px){
+				.field-row{
+					flex-direction:column;
+					align-items:stretch;
+				}
+				label{
+					width:auto;
+				}
+			}
+		</style>
+	</head>
+
+	<body>
+
+		<header>
+			<img src="https://img.freepik.com/premium-vector/food-logo-design_863867-638.jpg" alt="logo">
+			<h1>🍽 CULINARY DELIGHTS</h1>
+			<nav>
+				<a href="file:///C:/Users/bhanu/Desktop/Project/main%20page.html">Home</a>
+				<a href="file:///C:/Users/bhanu/Desktop/Project/item%20selection.html">Order Food</a>
+				<a href="file:///C:/Users/bhanu/Desktop/Project/table%20reservation.html">Book Table</a>
+				<a href="file:///C:/Users/bhanu/Desktop/Project/menu.html">Food Menu</a>
+				<a href="">Contact Us</a>
+			</nav>
+		</header>
+
+		<main>
+			<div class="paper">
+				<h1 class="title">TABLE BOOKING FORM</h1>
+
+				<form onsubmit="handleSubmit(event)">
+					<div class="field-row">
+						<label>Name :</label>
+						<input class="line-input" required>
+					</div>
+
+					<div class="field-row">
+						<label>Email :</label>
+						<input type="email" class="line-input" required>
+					</div>
+
+					<div class="field-row">
+						<label>Phone :</label>
+						<input class="line-input" required>
+					</div>
+
+					<div class="field-row">
+						<label>Date :</label>
+						<input type="date" class="line-input small" required>
+					</div>
+
+					<div class="field-row">
+						<label>Time :</label>
+						<input type="time" class="line-input small" required>
+					</div>
+
+					<div class="field-row">
+						<label>Adults :</label>
+						<input type="number" value="2" class="line-input">
+					</div>
+
+					<div class="field-row">
+						<label>Children :</label>
+						<input type="number" value="0" class="line-input">
+					</div>
+
+					<div class="reserve-wrap">
+						<button type="submit" class="reserve-btn">Reserve A Table</button>
+						<p style="color:white;">We will confirm by email / phone</p>
+					</div>
+				</form>
+			</div>
+		</main>
+
+		<script>
+			function handleSubmit(e)
+			{
+				e.preventDefault();
+
+				const inputs = document.querySelectorAll(".line-input");
+				const date = document.querySelector('input[type="date"]');
+				const time = document.querySelector('input[type="time"]');
+
+				// Check empty fields
+				for(let input of inputs)
+				{
+					if(input.value.trim() === "")
+					{
+						alert("⚠️ Please fill all the details before reserving the table.");
+						return;
+					}
+				}
+
+				if(date.value === "" || time.value === "")
+				{
+					alert("⚠️ Please select date and time.");
+					return;
+				}
+
+				const data = {
+					name: inputs[0].value,
+					email: inputs[1].value,
+					phone: inputs[2].value,
+					date: date.value,
+					time: time.value,
+					adults: document.querySelectorAll('input[type="number"]')[0].value,
+					children: document.querySelectorAll('input[type="number"]')[1].value
+				};
+
+				localStorage.setItem("tableBooking", JSON.stringify(data));
+
+				alert("✅ Details saved! Redirecting to payment page...");
+				window.location.href = "payment for table booking.html";
+			}
+		</script>
+
+	</body>
+</html>

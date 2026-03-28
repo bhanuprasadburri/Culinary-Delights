@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>CULINARY DELIGHTS | Main</title>
+	<style>
+	*{
+		margin:0;
+		padding:0;
+		box-sizing:border-box;
+		font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body{
+		min-height:100vh;
+		background:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+        url('https://bs.uenicdn.com/blog/wp-content/uploads/2021/07/waiter-holding-plates-by-pixabay.jpg');
+		background-size:cover;
+		background-position:center;
+		color:#fff;
+	}
+
+    /* NAVBAR */
+    header{
+		width:100%;
+		padding:20px 60px;
+		display:flex;
+		justify-content:space-between;
+		align-items:center;
+		background:;
+    }	
+
+    .logo{
+		font-size:26px;
+		font-weight:bold;
+		letter-spacing:1px;
+    }
+
+    nav a{
+		color:#fff;
+		text-decoration:none;
+		margin-left:25px;
+		font-size:16px;
+		transition:0.3s;
+    }
+
+    nav a:hover{
+		color:#f4b400;
+    }
+
+    /* HERO SECTION */
+    .hero{
+		height:calc(100vh - 90px);
+		display:flex;
+		flex-direction:column;
+		align-items:center;
+		justify-content:center;
+		text-align:center;
+		padding:20px;
+    }
+
+    .hero h1{
+		font-size:64px;
+		margin-bottom:15px;
+		letter-spacing:2px;
+    }
+
+    .hero p{
+		max-width:750px;
+		font-size:18px;
+		line-height:1.7;
+		margin-bottom:40px;
+		color:#f1f1f1;
+    }
+
+    /* QUOTES SECTION */
+    .quotes{
+		display:grid;
+		grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+		gap:30px;
+		width:100%;
+		max-width:1100px;
+    }
+
+    .quote-box{
+		background:rgba(255,255,255,0.12);
+		padding:30px;
+		border-radius:15px;
+		backdrop-filter:blur(6px);
+		transition:0.3s;
+    }
+
+    .quote-box:hover{
+		transform:translateY(-8px);
+		background:rgba(255,255,255,0.18);
+    }
+
+    .quote-box h3{
+		font-size:22px;
+		margin-bottom:20px;
+		font-weight:500;
+    }
+
+    .quote-box a{
+		display:inline-block;
+		padding:12px 26px;
+		border-radius:25px;
+		background:#f4b400;
+		color:#000;
+		text-decoration:none;
+		font-weight:600;
+		transition:0.3s;
+    }
+
+    .quote-box a:hover{
+		background:#ffcc33;
+    }
+
+    /* FOOTER */
+    footer{
+		text-align:center;
+		padding:20px;
+		background:rgba(0,0,0,0.5);
+		font-size:14px;
+		color:#ccc;
+    }
+
+	header img{
+		width:45px;
+		height:45px;
+		border-radius:50%;
+	}
+
+    @media(max-width:768px){
+		.hero h1{font-size:42px;}
+		header{padding:15px 25px;}
+		nav a{margin-left:15px;font-size:14px;}
+    }
+	</style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+	<header>
+		<div class="center-logo">
+			<img  src="https://img.freepik.com/premium-vector/food-logo-design_863867-638.jpg?semt=ais_hybrid&w=740&q=80" align="center"alt="Culinary Delights Logo">
+		</div>
+		<nav>
+			<a href="file:///C:/Users/bhanu/Desktop/Project/main%20page.html">Home</a>
+			<a href="file:///C:/Users/bhanu/Desktop/Project/item%20selection.html">Order Food</a>
+			<a href="file:///C:/Users/bhanu/Desktop/Project/table%20reservation.html">Reserve Table</a>
+			<a href="file:///C:/Users/bhanu/Desktop/Project/menu.html">Food Menu</a>
+			<a href="">Contact Us</a>
+		</nav>
+	</header>
+
+	<!-- HERO SECTION -->
+	<section class="hero">
+		<h1>CULINARY DELIGHTS</h1>
+		<p>
+			Welcome to <b>Culinary Delights</b>, where flavors come alive and every dish tells a story.
+			We bring you fresh ingredients, skilled chefs, and a warm atmosphere to make
+			every meal unforgettable.
+		</p>
+
+		<!-- QUOTES -->
+		<div class="quotes">
+			<div class="quote-box">
+				<h3>“A place where taste meets comfort.So hurry up to reserve your table.”</h3>
+				<a href="file:///C:/Users/bhanu/Desktop/Project/table%20reservation.html">Reserve Table</a>
+			</div>
+
+			<div class="quote-box">
+				<h3>“We cook with love, We serve with passion. ”</h3>
+				<a href="">Menu</a>
+			</div>
+
+			<div class="quote-box">
+				<h3>“Are you hungry? Don’t worry!!! Let’s start to order food now!”</h3>
+				<a href="file:///C:/Users/bhanu/Desktop/Project/item%20selection.html">Order Food</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- FOOTER -->
+	<footer>
+		© 2025 Foodies Home | Taste • Comfort • Passion
+	</footer>
+
+</body>
+</html>
+

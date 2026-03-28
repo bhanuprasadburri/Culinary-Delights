@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Culinary Delights | Payment</title>
+
+		<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body{
+				font-family:Arial, Helvetica, sans-serif;
+				background:#f4f6f8;
+				color:#333;
+			}
+
+			/* HEADER */
+			header{
+				background:#1f1f1f;
+				color:#fff;
+				padding:15px 30px;
+				display:flex;
+				align-items:center;
+				justify-content:space-between;
+			}
+
+			header img{
+				width:45px;
+				height:45px;
+				border-radius:50%;
+			}
+
+			header h1{
+				font-size:22px;
+				letter-spacing:1px;
+			}
+
+			nav a{
+				color:#fff;
+				margin-left:15px;
+				text-decoration:none;
+				font-size:14px;
+			}
+
+			nav a:hover{ text-decoration:underline; }
+
+			/* MAIN LAYOUT */
+			.wrapper{
+				max-width:1100px;
+				margin:30px auto;
+				display:grid;
+				grid-template-columns:1.2fr 1fr;
+				gap:25px;
+				padding:0 20px;
+			}
+		
+			/* ORDER SUMMARY */
+			.summary{
+				background:#fff;
+				border-radius:10px;
+				padding:20px;
+				box-shadow:0 2px 8px rgba(0,0,0,0.1);
+			}
+
+			.summary h2{
+				margin-bottom:15px;
+				border-bottom:2px solid #eee;
+				padding-bottom:10px;
+			}
+
+			.item{
+				display:flex;
+				justify-content:space-between;
+				align-items:center;
+				margin-bottom:12px;
+				padding-bottom:10px;
+				border-bottom:1px dashed #ddd;
+			}
+
+			.item span{ font-size:14px; }
+
+			.item button{
+				background:#d32f2f;
+				color:#fff;
+				border:none;
+				padding:4px 8px;
+				border-radius:4px;
+				cursor:pointer;
+				font-size:12px;
+			}
+
+			.total{
+				text-align:right;
+				font-size:18px;
+				font-weight:bold;
+				margin-top:15px;
+			}
+
+			/* USER DETAILS */
+			.details{
+				background:#fff;
+				border-radius:10px;
+				padding:20px;
+				box-shadow:0 2px 8px rgba(0,0,0,0.1);
+			}
+
+			.details h2{
+				margin-bottom:15px;
+				border-bottom:2px solid #eee;
+				padding-bottom:10px;
+			}
+
+			.form-group{
+				margin-bottom:12px;
+			}
+
+			.form-group label{
+				display:block;
+				font-size:14px;
+				margin-bottom:5px;
+			}
+
+			.form-group input,
+			.form-group textarea{
+				width:100%;
+				padding:8px;
+				border:1px solid #ccc;
+				border-radius:5px;
+			}
+
+			textarea{ resize:none; }
+
+			.proceed{
+				width:100%;
+				margin-top:15px;
+				padding:12px;
+				background:#1f1f1f;
+				color:#fff;
+				border:none;
+				border-radius:6px;
+				font-size:16px;
+				cursor:pointer;
+			}
+
+			.proceed:hover{ background:#000; }
+
+			/* PAYMENT OPTIONS */
+			.payments{
+				margin-top:15px;
+				display:grid;
+				grid-template-columns:repeat(2,1fr);
+				gap:10px;
+			}
+
+			.payments label{
+				border:1px solid #ccc;
+				padding:10px;
+				border-radius:6px;
+				cursor:pointer;
+				font-size:14px;
+				display:flex;
+				align-items:center;
+				gap:8px;
+			}
+
+			@media(max-width:900px){
+				.wrapper{ grid-template-columns:1fr; }
+			}
+		</style>
+	</head>
+
+	<body>
+
+		<header>
+			<img src="https://img.freepik.com/premium-vector/food-logo-design_863867-638.jpg?semt=ais_hybrid&w=740&q=80" alt="logo">
+			<h1>🍽️ CULINARY DELIGHTS</h1>
+			<nav>
+				<a href="file:///C:/Users/bhanu/Desktop/Project/main%20page.html">Home</a>
+				<a href="file:///C:/Users/bhanu/Desktop/Project/item%20selection.html">Order Food</a>
+				<a href="file:///C:/Users/bhanu/Desktop/Project/table%20reservation.html">Book Table</a>
+				<a href="file:///C:/Users/bhanu/Desktop/Project/menu.html">Food Menu</a>
+				<a href="">Contact Us</a>
+			</nav>
+		</header>
+
+		<div class="wrapper">
+
+			<!-- ORDER SUMMARY -->
+			<div class="summary">
+				<h2>Your Order</h2>
+				<div id="orderItems"></div>
+				<div class="total">Total: ₹<span id="total">0</span></div>
+			</div>
+
+			<!-- DELIVERY & PAYMENT -->
+			<div class="details">
+				<h2>Delivery & Payment</h2>
+
+				<div class="form-group">
+					<label>Name</label>
+					<input type="text" id="name">
+				</div>
+
+				<div class="form-group">
+					<label>Contact Number</label>
+					<input type="tel" id="phone">
+				</div>
+
+				<div class="form-group">
+					<label>Email ID</label>
+					<input type="email" id="email">
+				</div>
+
+				<div class="form-group">
+					<label>Delivery Address</label>
+					<textarea rows="3" id="address"></textarea>
+				</div>
+
+				<h3 style="margin:15px 0 10px">Payment Method</h3>
+				<div class="payments">
+					<label><input type="radio" name="pay" value="UPI"> UPI</label>
+					<label><input type="radio" name="pay" value="Card"> Credit / Debit Card</label>
+					<label><input type="radio" name="pay" value="NetBanking"> Net Banking</label>
+					<label><input type="radio" name="pay" value="COD"> Cash on Delivery</label>
+				</div>
+
+				<button class="proceed" onclick="proceedPayment()">Proceed to Pay</button>
+			</div>
+		</div>
+
+		<script>
+			let cart = JSON.parse(localStorage.getItem("cartItems")) || [];
+			const orderDiv = document.getElementById("orderItems");
+			const totalSpan = document.getElementById("total");
+
+			function renderCart(){
+				orderDiv.innerHTML = "";
+				let total = 0;
+
+				cart.forEach((item,index)=>{
+					total += item.price;
+					orderDiv.innerHTML += `
+					<div class="item">
+						<span>${item.name} - ₹${item.price}</span>
+						<button onclick="removeItem(${index})">Remove</button>
+					</div>`;
+				});
+
+				totalSpan.innerText = total;
+				localStorage.setItem("cartItems", JSON.stringify(cart));
+				localStorage.setItem("totalAmount", total);
+			}
+
+			function removeItem(index){
+				cart.splice(index,1);
+				renderCart();
+			}
+
+			function proceedPayment(){
+				const name = document.getElementById('name').value;
+				const phone = document.getElementById('phone').value;
+				const email = document.getElementById('email').value;
+				const address = document.getElementById('address').value;
+				const payment = document.querySelector('input[name="pay"]:checked');
+
+				if(!name || !phone || !email || !address || !payment){
+					alert("Please fill all details and select payment method");
+					return;
+				}
+
+				alert("Order placed successfully! Payment Mode: " + payment.value);
+				localStorage.clear();
+			}
+
+			renderCart();
+		</script>
+
+	</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>CULINARY DELIGHTS | Home</title>
+	<style>
+		*{box-sizing:border-box;margin:0;padding:0}
+		body{
+			font-family:Arial, Helvetica, sans-serif;
+			background:#f8f8f8;
+			color:#333;
+		}
+		header{
+			background:#1f2b33;
+			color:#fff;
+			padding:15px 40px;
+			display:flex;
+			justify-content:space-between;
+			align-items:center;
+		}
+	
+		.logo{
+			font-size:26px;
+			font-weight:bold;
+			letter-spacing:1px;
+		}
+	
+		header h1{font-size:24px}
+		nav a{
+			color:#fff;
+			text-decoration:none;
+			margin-left:20px;
+			font-weight:600;
+		}
+		nav a:hover{color:#f4c430}.hero{
+			background:url('https://wallpapers.com/images/hd/food-4k-raqfvgc6v1noenfm.jpg') center/cover no-repeat;
+			height:70vh;
+			display:flex;
+			align-items:center;
+			justify-content:center;
+			text-align:center;
+			color:#fff;
+			padding:20px;
+		}
+		.hero h2{font-size:42px;margin-bottom:15px}
+		.hero p{font-size:18px;max-width:600px}
+
+		.section{
+			padding:60px 40px;
+			text-align:center;
+		}
+		.section h2{
+			font-size:32px;
+			margin-bottom:20px;
+		}
+		.section p{
+			max-width:800px;
+			margin:auto;
+			font-size:16px;
+			line-height:1.6;
+		}
+
+		.food-gallery{
+			display:grid;
+			grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+			gap:20px;
+			margin-top:40px;
+		}
+		.food-gallery img{
+			width:100%;
+			height:200px;
+			object-fit:cover;
+			border-radius:10px;
+			box-shadow:0 4px 10px rgba(0,0,0,0.15);
+		}
+	
+		footer{
+			background:#1f2b33;
+			color:#fff;
+			text-align:center;
+			padding:20px;
+			margin-top:40px;
+		}
+
+		header img{
+				width:45px;
+				height:45px;
+				border-radius:50%;
+			}
+
+
+		@media(max-width:600px){
+			.hero h2{font-size:30px}
+			header{flex-direction:column}
+			nav{margin-top:10px}
+		}
+
+	</style>
+</head>
+<body>
+	<header>
+		<div class="center-logo">
+			<img src="https://img.freepik.com/premium-vector/food-logo-design_863867-638.jpg?semt=ais_hybrid&w=740&q=80" alt="Culinary Delights Logo">
+		</div>
+		<h1>🍽 CULINARY DELIGHTS</h1>
+
+		<nav>
+			<a href="file:///C:/Users/bhanu/Desktop/Project/login%20page.html">Login</a>
+			<a href="file:///C:/Users/bhanu/Desktop/Project/signup%20page.html">Sign Up</a>
+			<a href="#about">About</a>
+		</nav>
+	</header>
+	
+	<section class="hero">
+		<div>
+			<h2>Delicious Food, Delivered Fresh</h2>
+			<p style="color:black; background-color:white;"><b>Discover amazing dishes, reserve tables, and order your favorite meals from Culinary Delights in online.<b></p>
+		</div>
+	</section>
+	
+	<section class="section" id="about">
+		<h2>About Our Restaurant</h2>
+		<p>
+			Culinary Delights is your one-stop destination for exploring delicious cuisines, booking restaurant tables,
+			and ordering food online. We connect food lovers with the best restaurant to deliver taste,
+			quality, and happiness at your doorstep.
+		</p>  <div class="food-gallery">
+			<img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe" alt="Food image">
+			<img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1" alt="Food image">
+			<img src="https://images.unsplash.com/photo-1525755662778-989d0524087e" alt="Food image">
+			<img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601" alt="Food image">
+		</div>
+	</section>
+	
+	<footer>
+		<p>© 2025 CULINARY DELIGHTS. All rights reserved.</p>
+	</footer>
+</body>
+</html>

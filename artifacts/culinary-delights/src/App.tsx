@@ -1,0 +1,62 @@
+import { Switch, Route, Router as WouterRouter } from "wouter";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import HomePage from "@/pages/HomePage";
+import MenuPage from "@/pages/MenuPage";
+import OrderPage from "@/pages/OrderPage";
+import PaymentPage from "@/pages/PaymentPage";
+import ReservationPage from "@/pages/ReservationPage";
+import LoginPage from "@/pages/LoginPage";
+import SignupPage from "@/pages/SignupPage";
+import ContactPage from "@/pages/ContactPage";
+import NotFound from "@/pages/not-found";
+
+const queryClient = new QueryClient();
+
+const AUTH_ROUTES = ["/login", "/signup"];
+
+function Router() {
+  return (
+    <Switch>
+      <Route path="/" component={HomePage} />
+      <Route path="/menu" component={MenuPage} />
+      <Route path="/order" component={OrderPage} />
+      <Route path="/payment" component={PaymentPage} />
+      <Route path="/reservation" component={ReservationPage} />
+      <Route path="/login" component={LoginPage} />
+      <Route path="/signup" component={SignupPage} />
+      <Route path="/contact" component={ContactPage} />
+      <Route component={NotFound} />
+    </Switch>
+  );
+}
+
+function Layout() {
+  return (
+    <div className="flex flex-col min-h-screen">
+      <Navbar />
+      <main className="flex-1">
+        <Router />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+          <Layout />
+        </WouterRouter>
+        <Toaster />
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+}
+
+export default App;

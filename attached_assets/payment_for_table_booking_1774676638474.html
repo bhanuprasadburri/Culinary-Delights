@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Payment</title>
+
+	<style>
+		body{
+			margin:0;
+			font-family:Arial, sans-serif;
+			background:#f5f5f5;
+			display:flex;
+			justify-content:center;
+			align-items:center;
+			min-height:100vh;
+		}
+
+		.card{
+			background:#fff;
+			width:420px;
+			padding:25px;
+			border-radius:12px;
+			box-shadow:0 8px 20px rgba(0,0,0,0.15);
+		}
+
+		h2{
+			text-align:center;
+			margin-bottom:15px;
+		}
+
+		.details p{
+			margin:8px 0;
+			font-size:15px;
+		}
+
+		.total{
+			font-size:18px;
+			font-weight:bold;
+			margin-top:15px;
+			color:#2b7a78;
+		}
+
+		.payment-methods{
+			margin-top:20px;
+		}
+
+		.payment-methods label{
+			display:block;
+			margin:8px 0;
+		}
+
+		button{
+			width:100%;
+			margin-top:20px;
+			padding:14px;
+			background:#2b7a78;
+			color:#fff;
+			font-size:16px;
+			border:none;
+			border-radius:8px;
+			cursor:pointer;
+		}
+
+		button:hover{
+			background:#216b69;
+		}
+	</style>
+</head>
+
+<body>
+
+	<div class="card">
+		<h2>Payment Summary</h2>
+
+		<div class="details" id="details"></div>
+
+		<div class="payment-methods">
+			<h3>Payment Method</h3>
+			<label><input type="radio" name="pay" checked> UPI</label>
+			<label><input type="radio" name="pay"> Credit / Debit Card</label>
+			<label><input type="radio" name="pay"> Net Banking</label>
+			<label><input type="radio" name="pay"> Pay at Restaurant</label>
+		</div>
+
+		<button onclick="confirmPayment()">Confirm & Pay</button>
+	</div>
+
+	<script>
+		const data = JSON.parse(localStorage.getItem("tableBooking"));
+
+		const adultCost = Math.ceil(data.adults / 2) * 250;
+		const childCost = Math.ceil(data.children / 2) * 150;
+		const total = adultCost + childCost;
+
+		document.getElementById("details").innerHTML = `
+			<p><strong>Name:</strong> ${data.name}</p>
+			<p><strong>Date:</strong> ${data.date}</p>
+			<p><strong>Time:</strong> ${data.time}</p>
+			<p><strong>Adults:</strong> ${data.adults}</p>
+			<p><strong>Children:</strong> ${data.children}</p>
+			<p class="total">Total Amount: ₹${total}</p>
+		`;
+
+		function confirmPayment(){
+			alert("Payment successful! Your table is confirmed.");
+			localStorage.removeItem("tableBooking");
+			window.location.href = "main page.html";
+		}
+	</script>
+
+</body>
+</html>

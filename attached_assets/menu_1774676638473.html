@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Culinary Delights | Food Menu</title>
+		<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body{
+				font-family:Arial, Helvetica, sans-serif;
+				background:#f5f5f5;
+				color:#333;
+			}
+
+			/* HEADER */
+			header{
+				background:#1f1f1f;
+				color:#fff;
+				padding:15px 30px;
+				display:flex;
+				align-items:center;
+				justify-content:space-between;
+			}
+
+			.logo{
+				display:flex;
+				align-items:center;
+				gap:10px;
+			}
+
+			.logo img{
+				width:45px;
+				height:45px;
+				border-radius:50%;
+			}
+
+			.title{
+				font-size:24px;
+				font-weight:bold;
+				letter-spacing:2px;
+			}
+
+			nav a{
+				color:#fff;
+				margin-left:15px;
+				text-decoration:none;
+				font-size:14px;
+			}
+
+			nav a:hover{
+				text-decoration:underline;
+			}
+
+			/* LAYOUT */
+			.container{
+				display:flex;
+				min-height:calc(100vh - 80px);
+			}
+
+			/* CATEGORY SIDEBAR */
+			.categories{
+				width:220px;
+				background:#ffffff;
+				padding:20px;
+				border-right:1px solid #ddd;
+			}
+
+			.categories h3{
+				margin-bottom:15px;
+				font-size:18px;
+			}
+
+			.categories ul{
+				list-style:none;
+			}
+
+			.categories li{
+				padding:10px 8px;
+				cursor:pointer;
+				border-radius:5px;
+				margin-bottom:5px;
+			}
+
+			.categories li:hover,
+			.categories li.active{
+				background:#1f1f1f;
+				color:#fff;
+			}
+
+			/* MENU ITEMS */
+			.menu-content{
+				flex:1;
+				padding:30px;
+			}
+
+			.menu-grid{
+				display:grid;
+				grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+				gap:20px;
+			}
+
+			.item{
+				background:#fff;
+				border-radius:10px;
+				overflow:hidden;
+				box-shadow:0 2px 8px rgba(0,0,0,0.1);
+			}
+
+			.item img{
+				width:100%;
+				height:150px;
+				object-fit:cover;
+			}
+
+			.item-details{
+				padding:15px;
+			}
+
+			.item-details h4{
+				margin-bottom:8px;
+				font-size:16px;
+			}
+
+			.price-rating{
+				display:flex;
+				justify-content:space-between;
+				font-size:14px;
+			}
+
+			.price{
+				font-weight:bold;
+				color:#2e7d32;
+			}
+
+			.rating{
+				color:#ff9800;
+			}
+		</style>
+	</head>
+	<body>
+
+		<header>
+			<div class="logo">
+				<img src="https://img.freepik.com/premium-vector/food-logo-design_863867-638.jpg?semt=ais_hybrid&w=740&q=80" alt="Logo">
+			</div>
+
+			<div class="title">🍽 CULINARY DELIGHTS</div>
+
+			<nav>
+				<a href="file:///C:/Users/bhanu/Desktop/Project/main%20page.html">Home</a>
+				<a href="file:///C:/Users/bhanu/Desktop/Project/item%20selection.html">Order Food</a>
+				<a href="file:///C:/Users/bhanu/Desktop/Project/table%20reservation.html">Book Table</a>
+				<a href="file:///C:/Users/bhanu/Desktop/Project/menu.html">Food Menu</a>
+				<a href="">Contact Us</a>
+			</nav>
+		</header>
+
+		<div class="container">
+			<!-- CATEGORIES -->
+			<aside class="categories">
+				<h3>Categories</h3>
+				<ul>
+					<li class="active" onclick="showMenu('vegstarters', this)">Veg Starters</li>
+					<li onclick="showMenu('nonvegstarters', this)">Non-Veg Starters</li>
+					<li onclick="showMenu('fastfoods', this)">Fast Foods</li>
+					<li onclick="showMenu('vegbiryani', this)">Veg Biryanis</li>
+					<li onclick="showMenu('nonvegbiryani', this)">Non-Veg Biryanis</li>
+					<li onclick="showMenu('softdrinks', this)">Soft Drinks</li>
+					<li onclick="showMenu('coffee', this)">Coffee & Tea</li>
+					<li onclick="showMenu('desserts', this)">Desserts</li>
+				</ul>
+			</aside>
+
+			<!-- MENU ITEMS -->
+			<section class="menu-content">
+				<div id="menu" class="menu-grid"></div>
+			</section>
+		</div>
+
+		<script>
+			const menus = {
+				vegstarters:[
+					{name:'Paneer Tikka',price:'₹220',rating:'★ 4.5',img:'https://suhana.com/cdn/shop/articles/paneer-tikka-2-1.png?v=1709544706'},
+					{name:'Veg Spring Roll',price:'₹180',rating:'★ 4.3',img:'https://tandooriflamesmelbourne.com.au/wp-content/uploads/2018/08/Veg-Spring-Roll.png'},
+					{name:'Crispy Corn',price:'₹170',rating:'★ 4.2',img:'https://rakskitchen.net/wp-content/uploads/2022/01/crisp-corn.jpg'},
+					{name:'Gobi Manchurian',price:'₹190',rating:'★ 4.4',img:'https://www.indianhealthyrecipes.com/wp-content/uploads/2022/02/gobi-manchurian-cauliflower-manchurian.jpg'},
+					{name:'Cheese Balls',price:'₹210',rating:'★ 4.6',img:'https://www.indianhealthyrecipes.com/wp-content/uploads/2022/03/cheese-balls.jpg'}
+				],
+				nonvegstarters:[
+					{name:'Chicken 65',price:'₹260',rating:'★ 4.6',img:'https://orders.popskitchen.in/storage/2024/09/image-151.png'},
+					{name:'Chicken Tikka',price:'₹280',rating:'★ 4.5',img:'https://images.unsplash.com/photo-1606755962773-d324e0a13086'},
+					{name:'Fish Fry',price:'₹300',rating:'★ 4.4',img:'https://t3.ftcdn.net/jpg/10/21/06/32/360_F_1021063211_U9IZRNcNYIBHdpcoIDZax2Uea44HxWNr.jpg'},
+					{name:'Mutton Kebab',price:'₹340',rating:'★ 4.7',img:'https://static.toiimg.com/photo/58360750.cms'},
+					{name:'Chicken Lollipop',price:'₹290',rating:'★ 4.5',img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtCG5e-r1sFepZitaXc02bRAufqEYNJ8pi3A&s'}
+				],
+				fastfoods:[
+					{name:'Veg Burger',price:'₹150',rating:'★ 4.2',img:'https://www.vegrecipesofindia.com/wp-content/uploads/2020/12/burger-recipe-1-500x375.jpg'},
+					{name:'Chicken Burger',price:'₹180',rating:'★ 4.4',img:'https://www.foodandwine.com/thmb/DI29Houjc_ccAtFKly0BbVsusHc=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/crispy-comte-cheesburgers-FT-RECIPE0921-6166c6552b7148e8a8561f7765ddf20b.jpg'},
+					{name:'French Fries',price:'₹120',rating:'★ 4.3',img:'https://cdn.shopify.com/s/files/1/1867/0841/files/pexels-kalz_-2498440_480x480.jpg?v=1667285077'},
+					{name:'Pizza',price:'₹300',rating:'★ 4.5',img:'https://w7.pngwing.com/pngs/544/160/png-transparent-pizza-hut-restaurant-pizza-delivery-pizza-food-cheese-recipe-thumbnail.png'},
+					{name:'Sandwich',price:'₹140',rating:'★ 4.1',img:'https://cdn.shopify.com/s/files/1/1867/0841/files/pexels-kalz_-2498440_480x480.jpg?v=1667285077'}
+				],
+				vegbiryani:[
+					{name:'Veg Biryani',price:'₹220',rating:'★ 4.3',img:'https://png.pngtree.com/thumb_back/fh260/background/20240913/pngtree-highly-detailed-veg-biryani-or-pulav-fried-rice-image_16193333.jpg'},
+					{name:'Paneer Biryani',price:'₹240',rating:'★ 4.4',img:'https://feastoncloud9.com/wp-content/uploads/2024/12/Paneer-Tikka-Biryani-.png'},
+					{name:'Mushroom Biryani',price:'₹230',rating:'★ 4.2',img:'https://www.thedeliciouscrescent.com/wp-content/uploads/2024/06/Mushroom-Biryani-5-500x375.jpg'},
+					{name:'Kaju Biryani',price:'₹260',rating:'★ 4.5',img:'https://i.ytimg.com/vi/tOcHOrUUv1E/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBNLCcd3aSIbYYDvzefLI4gUFC7pg'},
+					{name:'Jeera Rice',price:'₹180',rating:'★ 4.1',img:'https://lentillovingfamily.com/wp-content/uploads/2025/08/jeera-rice-1.jpg'}
+				],
+				nonvegbiryani:[
+					{name:'Chicken Biryani',price:'₹280',rating:'★ 4.6',img:'https://buykashmirisaffron.com/wp-content/uploads/2025/02/Saffron-Infused-Chicken-Biryani.png'},
+					{name:'Mutton Biryani',price:'₹360',rating:'★ 4.8',img:'https://www.fremontbiryani.com/images/R0NMv9NSMKqyb1R9t9H0pMb61e6wvxh1Ca9U7IJu.jpg'},
+					{name:'Fish Biryani',price:'₹320',rating:'★ 4.4',img:'https://media.istockphoto.com/id/1409942571/photo/king-fish-biryani-with-raita-served-in-a-golden-dish-isolated-on-dark-background-side-view.jpg?s=612x612&w=0&k=20&c=nbMpON7vVEQDR0A8p8NkWDz35N-TeRvRQSBA6o_RskE='},
+					{name:'Hyderabadi Biryani',price:'₹350',rating:'★ 4.3',img:'https://zaikabites.com/wp-content/uploads/2025/07/unnamed-58-e1753324997126.png'},
+					{name:'Prawn Biryani',price:'₹380',rating:'★ 4.7',img:'https://media.istockphoto.com/id/1949678166/photo/popular-iranian-seafood-pilaf-meygoo-polo-with-herbs-and-prawns-closeup-on-the-plate.jpg?s=612x612&w=0&k=20&c=QHrbg-KrdXS9Cul1b-fg3Etyyfq06zDp_jSSssKMf-A='}
+				],
+				softdrinks:[
+					{name:'Coca Cola',price:'₹40',rating:'★ 4.2',img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9V2mx3za9QOchroN30wFGlZuhLhA2D7wc2A&s'},
+					{name:'Pepsi',price:'₹40',rating:'★ 4.1',img:'https://images-cdn.ubuy.co.in/653b4084f78645645126120e-pepsi-20-fl-oz-bottle.jpg'},
+					{name:'Orange Juice',price:'₹60',rating:'★ 4.0',img:'https://sreerajlassibar.com/wp-content/uploads/2024/09/Orange-Juice.png'},
+					{name:'Milkshake',price:'₹120',rating:'★ 4.1',img:'https://www.dessertfortwo.com/wp-content/uploads/2022/08/How-to-Make-a-Milkshake-11-735x1103.jpg'},
+					{name:'Limonade',price:'₹90',rating:'★ 4.3',img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3CxYonC8qV5pNC6NDv66GJu7zocUkRnPCyw&s'}
+				],
+				coffee:[
+					{name:'Espresso',price:'₹120',rating:'★ 4.4',img:'https://images.unsplash.com/photo-1511920170033-f8396924c348'},
+					{name:'Cappuccino',price:'₹150',rating:'★ 4.5',img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93'},
+					{name:'Latte',price:'₹160',rating:'★ 4.6',img:'https://images.unsplash.com/photo-1510626176961-4b57d4fbad03'},
+					{name:'Masala Tea',price:'₹80',rating:'★ 4.3',img:'https://images.unsplash.com/photo-1544787219-7f47ccb76574'},
+					{name:'Green Tea',price:'₹90',rating:'★ 4.2',img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93'}
+				],
+				desserts:[
+					{name:'Cheese Cake',price:'₹180',rating:'★ 4.6',img:'https://img.freepik.com/free-photo/cheesecake-with-strawberries-wooden-table_123827-36042.jpg?semt=ais_hybrid&w=740&q=80'},
+					{name:'Ice Cream',price:'₹80',rating:'★ 4.5',img:'https://thumbs.dreamstime.com/b/sundae-cocoa-ice-cream-whipped-42130034.jpg'},
+					{name:'Gulab Jamun',price:'₹70',rating:'★ 4.4',img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmju4uM5fhdWLhk0I1BO_Ehn7d9OJkY4Lnmw&s'},
+					{name:'Brownie',price:'₹150',rating:'★ 4.6',img:'https://www.cookwithkushi.com/wp-content/uploads/2017/01/sizzling_brownie_sundae_ice_cream.jpg'},
+					{name:'Fruit Salad',price:'₹80',rating:'★ 4.2',img:'https://img.freepik.com/free-photo/mixed-assorted-fruits_74190-7057.jpg?semt=ais_hybrid&w=740&q=80'}
+				]
+			};
+
+			function showMenu(category, el){
+				document.querySelectorAll('.categories li').forEach(li=>li.classList.remove('active'));
+				el.classList.add('active');
+
+				const menuDiv = document.getElementById('menu');
+				menuDiv.innerHTML = '';
+
+				menus[category].forEach(item=>{
+					menuDiv.innerHTML += `
+					<div class="item">
+						<img src="${item.img}" alt="${item.name}">
+						<div class="item-details">
+							<h4>${item.name}</h4>
+							<div class="price-rating">
+								<span class="price">${item.price}</span>
+								<span class="rating">${item.rating}</span>
+							</div>
+						</div>
+					</div>`;
+				});
+			}
+
+			showMenu('vegstarters', document.querySelector('.categories li'));
+		</script>
+
+	</body>
+</html>
