@@ -11,28 +11,16 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **Package manager**: pnpm
 - **TypeScript version**: 5.9
 - **API framework**: Express 5
-- **Database**: PostgreSQL + Drizzle ORM
-- **Validation**: Zod (`zod/v4`), `drizzle-zod`
-- **API codegen**: Orval (from OpenAPI spec)
-- **Build**: esbuild (CJS bundle)
 
 ## Structure
 
 ```text
 artifacts-monorepo/
-├── artifacts/              # Deployable applications
+├── artifacts/
 │   ├── api-server/         # Express API server
 │   └── culinary-delights/  # React + Vite restaurant website
-├── lib/                    # Shared libraries
-│   ├── api-spec/           # OpenAPI spec + Orval codegen config
-│   ├── api-client-react/   # Generated React Query hooks
-│   ├── api-zod/            # Generated Zod schemas from OpenAPI
-│   └── db/                 # Drizzle ORM schema + DB connection
-├── scripts/                # Utility scripts
-├── pnpm-workspace.yaml
-├── tsconfig.base.json
-├── tsconfig.json
-└── package.json
+├── lib/
+└── pnpm-workspace.yaml
 ```
 
 ## Culinary Delights Website (`artifacts/culinary-delights`)
@@ -41,22 +29,25 @@ A full restaurant website built with React + Vite + Tailwind CSS.
 
 ### Pages
 
-- `/` — Home page with hero, specials, features, about section
-- `/menu` — Full menu with sidebar category filter
-- `/order` — Order page with search, category tabs, cart
-- `/payment` — Checkout with delivery details & payment method selection
-- `/reservation` — Table booking form with advance payment
-- `/login` — Login page with validation
-- `/signup` — Signup page with validation
-- `/contact` — Contact form with info cards and map
+- `/` — Home: hero, category browser, today's specials, about teaser, testimonials, CTA banner
+- `/order` (or `/menu`) — Combined Menu + Order: sidebar categories, search, veg/non-veg filter, item cards, sliding cart drawer
+- `/payment` — Professional checkout: delivery form, 4 payment methods, coupon codes, GST calculation, order summary
+- `/reservation` — 3-step table booking wizard: personal details → date/time/table selection → confirm & pay
+- `/about` — Full about page: story, values, chef team, milestone timeline, awards
+- `/profile` — User profile: tabbed view (Overview, Orders, Reservations, Favourites, Settings), editable info modal
+- `/login` — Login with validation
+- `/signup` — Signup with validation
+- `/contact` — Contact form with map
 
 ### Key features
 
 - **Cart state** persisted with zustand + localStorage
-- **Fully connected** navigation with wouter routing
+- **Fully connected** navigation (Home, Order & Menu, Book Table, About, Contact, Profile icon)
 - **Form validation** on all form pages
 - **Responsive** mobile-first design
-- **Warm amber/teal** color scheme matching restaurant branding
+- **Warm amber/teal** color scheme (amber-400 + #1a2530 + #2b4a42)
+- **3-step reservation wizard** with real-time price summary
+- **Cart drawer** with free delivery threshold, coupon codes
 
 ### Running
 

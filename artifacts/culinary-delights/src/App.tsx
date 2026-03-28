@@ -5,27 +5,30 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import HomePage from "@/pages/HomePage";
-import MenuPage from "@/pages/MenuPage";
-import OrderPage from "@/pages/OrderPage";
+import OrderMenuPage from "@/pages/OrderMenuPage";
 import PaymentPage from "@/pages/PaymentPage";
 import ReservationPage from "@/pages/ReservationPage";
 import LoginPage from "@/pages/LoginPage";
 import SignupPage from "@/pages/SignupPage";
 import ContactPage from "@/pages/ContactPage";
+import AboutPage from "@/pages/AboutPage";
+import ProfilePage from "@/pages/ProfilePage";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
 
-const AUTH_ROUTES = ["/login", "/signup"];
+const NO_FOOTER_ROUTES = ["/login", "/signup"];
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={HomePage} />
-      <Route path="/menu" component={MenuPage} />
-      <Route path="/order" component={OrderPage} />
+      <Route path="/order" component={OrderMenuPage} />
+      <Route path="/menu" component={OrderMenuPage} />
       <Route path="/payment" component={PaymentPage} />
       <Route path="/reservation" component={ReservationPage} />
+      <Route path="/about" component={AboutPage} />
+      <Route path="/profile" component={ProfilePage} />
       <Route path="/login" component={LoginPage} />
       <Route path="/signup" component={SignupPage} />
       <Route path="/contact" component={ContactPage} />
