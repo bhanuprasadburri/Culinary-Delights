@@ -1,7 +1,8 @@
 import { Link, useLocation } from "wouter";
 import { useState } from "react";
-import { ShoppingCart, Menu, X, UtensilsCrossed, User } from "lucide-react";
+import { ShoppingCart, Menu, X, UtensilsCrossed, User, LogOut } from "lucide-react";
 import { useCart } from "@/store/cartStore";
+import { useUser } from "@/store/userStore";
 
 const links = [
   { label: "Home", to: "/" },
@@ -15,6 +16,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [location] = useLocation();
   const count = useCart((s) => s.count());
+  const { isLoggedIn, user, logout } = useUser();
 
   const isActive = (to: string) =>
     to === "/" ? location === "/" : location.startsWith(to);
@@ -70,18 +72,44 @@ export default function Navbar() {
               </span>
             )}
           </Link>
-          <Link
-            to="/profile"
-            className="p-2.5 text-gray-300 hover:text-amber-400 transition-colors rounded-lg hover:bg-white/8"
-          >
-            <User className="w-5 h-5" />
-          </Link>
-          <Link
-            to="/login"
-            className="ml-1 px-5 py-2 bg-amber-400 hover:bg-amber-300 text-[#1a2530] text-sm font-bold rounded-full transition-all shadow-md hover:shadow-amber-400/25 hover:shadow-lg"
-          >
-            Login
-          </Link>
+
+          {isLoggedIn ? (
+            <div className="flex items-center gap-2 ml-1">
+              <Link
+                to="/profile"
+                className="flex items-center gap-2 px-3 py-1.5 bg-white/8 hover:bg-white/15 border border-white/15 rounded-full transition-colors"
+              >
+                <div className="w-6 h-6 rounded-full bg-amber-400 flex items-center justify-center text-[#1a2530] text-xs font-extrabold flex-shrink-0">
+                  {user.name.charAt(0).toUpperCase() || "U"}
+                </div>
+                <span className="text-white text-sm font-medium max-w-[80px] truncate">
+                  {user.name.split(" ")[0] || "Profile"}
+                </span>
+              </Link>
+              <button
+                onClick={logout}
+                className="p-2 text-gray-400 hover:text-red-400 transition-colors rounded-lg hover:bg-white/8"
+                title="Logout"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            </div>
+          ) : (
+            <>
+              <Link
+                to="/profile"
+                className="p-2.5 text-gray-300 hover:text-amber-400 transition-colors rounded-lg hover:bg-white/8"
+              >
+                <User className="w-5 h-5" />
+              </Link>
+              <Link
+                to="/login"
+                className="ml-1 px-5 py-2 bg-amber-400 hover:bg-amber-300 text-[#1a2530] text-sm font-bold rounded-full transition-all shadow-md"
+              >
+                Login
+              </Link>
+            </>
+          )}
         </div>
 
         {/* Mobile toggle */}
@@ -95,7 +123,13 @@ export default function Navbar() {
             )}
           </Link>
           <Link to="/profile" className="p-2 text-gray-300">
-            <User className="w-5 h-5" />
+            {isLoggedIn ? (
+              <div className="w-6 h-6 rounded-full bg-amber-400 flex items-center justify-center text-[#1a2530] text-xs font-extrabold">
+                {user.name.charAt(0).toUpperCase() || "U"}
+              </div>
+            ) : (
+              <User className="w-5 h-5" />
+            )}
           </Link>
           <button onClick={() => setOpen(!open)} className="text-white p-1.5">
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -121,20 +155,23 @@ export default function Navbar() {
             </Link>
           ))}
           <div className="pt-2 flex gap-2">
-            <Link
-              to="/login"
-              className="flex-1 text-center py-2.5 bg-amber-400 text-[#1a2530] font-bold rounded-full text-sm"
-              onClick={() => setOpen(false)}
-            >
-              Login
-            </Link>
-            <Link
-              to="/signup"
-              className="flex-1 text-center py-2.5 border border-amber-400 text-amber-400 font-bold rounded-full text-sm"
-              onClick={() => setOpen(false)}
-            >
-              Sign Up
-            </Link>
+            {isLoggedIn ? (
+              <button
+                onClick={() => { logout(); setOpen(false); }}
+                className="flex-1 text-center py-2.5 border border-red-400/40 text-red-400 font-bold rounded-full text-sm"
+              >
+                Sign Out
+              </button>
+            ) : (
+              <>
+                <Link to="/login" onClick={() => setOpen(false)} className="flex-1 text-center py-2.5 bg-amber-400 text-[#1a2530] font-bold rounded-full text-sm">
+                  Login
+                </Link>
+                <Link to="/signup" onClick={() => setOpen(false)} className="flex-1 text-center py-2.5 border border-amber-400 text-amber-400 font-bold rounded-full text-sm">
+                  Sign Up
+                </Link>
+              </>
+            )}
           </div>
         </div>
       )}
