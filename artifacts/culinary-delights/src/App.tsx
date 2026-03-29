@@ -1,4 +1,4 @@
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -17,7 +17,7 @@ import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
 
-const NO_FOOTER_ROUTES = ["/login", "/signup"];
+const BARE_ROUTES = ["/login", "/signup"];
 
 function Router() {
   return (
@@ -38,13 +38,16 @@ function Router() {
 }
 
 function Layout() {
+  const [location] = useLocation();
+  const isBare = BARE_ROUTES.some((r) => location === r);
+
   return (
     <div className="flex flex-col min-h-screen">
-      <Navbar />
+      {!isBare && <Navbar />}
       <main className="flex-1">
         <Router />
       </main>
-      <Footer />
+      {!isBare && <Footer />}
     </div>
   );
 }

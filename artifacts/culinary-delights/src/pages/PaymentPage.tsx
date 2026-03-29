@@ -16,7 +16,7 @@ const payMethods = [
 ];
 
 export default function PaymentPage() {
-  const { items, removeItem, total, clearCart } = useCart();
+  const { items, deleteItem, total, clearCart } = useCart();
   const { isLoggedIn, user, addOrder } = useUser();
   const [, navigate] = useLocation();
   const [form, setForm] = useState({ name: "", phone: "", email: "", address: "" });
@@ -228,7 +228,7 @@ export default function PaymentPage() {
                         </div>
                         <div className="flex items-center gap-1.5">
                           <span className="text-sm font-bold text-[#1a2530]">₹{item.price * item.qty}</span>
-                          <button onClick={() => removeItem(item.name)} className="text-red-400 hover:text-red-600">
+                          <button onClick={() => deleteItem(item.name)} className="text-red-400 hover:text-red-600">
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
                         </div>
