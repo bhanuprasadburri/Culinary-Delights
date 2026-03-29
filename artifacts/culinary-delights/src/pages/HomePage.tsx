@@ -171,12 +171,12 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
           <div className="grid grid-cols-2 gap-3">
             {[
-              "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400",
-              "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400",
-              "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400",
-              "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400",
+              "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=90",
+              "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700&q=90",
+              "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=700&q=90",
+              "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700&q=90",
             ].map((src, i) => (
-              <img key={i} src={src} alt="food" className={`w-full h-36 object-cover rounded-2xl shadow-sm ${i % 2 === 1 ? "mt-5" : ""}`} />
+              <img key={i} src={src} alt="food" className={`w-full h-36 object-cover rounded-2xl shadow-md ${i % 2 === 1 ? "mt-5" : ""}`} />
             ))}
           </div>
           <div>
