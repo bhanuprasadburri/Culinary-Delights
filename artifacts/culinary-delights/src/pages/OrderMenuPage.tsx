@@ -10,7 +10,8 @@ import { Link } from "wouter";
 import AuthGuard from "@/components/AuthGuard";
 
 export default function OrderMenuPage() {
-  const [activeCategory, setActiveCategory] = useState("vegstarters");
+  const urlCat = new URLSearchParams(window.location.search).get("cat") ?? "vegstarters";
+  const [activeCategory, setActiveCategory] = useState(urlCat);
   const [search, setSearch] = useState("");
   const [showAuthGuard, setShowAuthGuard] = useState(false);
   const { items, addItem, removeItem, total, count, clearCart } = useCart();
