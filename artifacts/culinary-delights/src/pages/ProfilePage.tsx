@@ -3,18 +3,44 @@ import { Link } from "wouter";
 import {
   User, Mail, Phone, MapPin, Edit3, Save, X, ShoppingBag,
   CalendarDays, Heart, LogOut, Camera, Shield, Bell, CreditCard,
-  Package, UtensilsCrossed
+  Package, UtensilsCrossed, Lock, Eye, EyeOff, Plus, Trash2,
+  ChevronRight, ArrowLeft, CheckCircle2
 } from "lucide-react";
 import { useUser } from "@/store/userStore";
 
 type Tab = "overview" | "orders" | "reservations" | "favourites" | "settings";
+type SettingPanel = "none" | "privacy" | "payments" | "addresses";
 
 export default function ProfilePage() {
-  const { isLoggedIn, user, updateProfile, logout, orders, reservations, favourites, toggleFavourite } = useUser();
+  const {
+    isLoggedIn, user, updateProfile, logout,
+    orders, reservations, favourites,
+    toggleFavourite, clearOrders, clearReservations,
+  } = useUser();
+
   const [activeTab, setActiveTab] = useState<Tab>("overview");
   const [editing, setEditing] = useState(false);
   const [editForm, setEditForm] = useState({ ...user });
   const [notif, setNotif] = useState(true);
+  const [settingPanel, setSettingPanel] = useState<SettingPanel>("none");
+
+  // Privacy panel state
+  const [showOldPw, setShowOldPw] = useState(false);
+  const [showNewPw, setShowNewPw] = useState(false);
+  const [privacyForm, setPrivacyForm] = useState({ oldPw: "", newPw: "", confirmPw: "" });
+  const [privacySaved, setPrivacySaved] = useState(false);
+
+  // Payment methods panel state
+  const [savedCards] = useState([
+    { id: 1, type: "Visa", last4: "4242", expiry: "12/26", name: "Primary Card" },
+    { id: 2, type: "UPI", last4: "", expiry: "", name: "rahul@okicici" },
+  ]);
+
+  // Addresses panel state
+  const [savedAddresses] = useState([
+    { id: 1, label: "Home", address: user.address || "123, MG Road, Bangalore - 560001", default: true },
+    { id: 2, label: "Office", address: "45, Whitefield Tech Park, Bangalore - 560066", default: false },
+  ]);
 
   const openEdit = () => {
     setEditForm({ ...user });
@@ -24,6 +50,23 @@ export default function ProfilePage() {
   const saveProfile = () => {
     updateProfile({ ...editForm });
     setEditing(false);
+  };
+
+  const handlePrivacySave = () => {
+    if (privacyForm.newPw !== privacyForm.confirmPw) {
+      alert("New passwords do not match.");
+      return;
+    }
+    setPrivacySaved(true);
+    setPrivacyForm({ oldPw: "", newPw: "", confirmPw: "" });
+    setTimeout(() => setPrivacySaved(false), 3000);
+  };
+
+  const handleClearOrders = () => {
+    if (confirm("Clear all order history? This cannot be undone.")) clearOrders();
+  };
+  const handleClearReservations = () => {
+    if (confirm("Clear all reservation history? This cannot be undone.")) clearReservations();
   };
 
   const displayName = isLoggedIn ? user.name || "User" : "Guest";
@@ -43,7 +86,6 @@ export default function ProfilePage() {
       {/* Profile header */}
       <div className="bg-gradient-to-r from-[#1a2530] to-[#2b4a42] text-white">
         <div className="max-w-5xl mx-auto px-4 py-10 flex flex-col sm:flex-row items-center gap-6">
-          {/* Avatar */}
           <div className="relative flex-shrink-0">
             <div className="w-24 h-24 rounded-full border-4 border-amber-400 overflow-hidden bg-amber-100 flex items-center justify-center shadow-xl">
               <span className="text-4xl font-extrabold text-amber-500">{avatarLetter}</span>
@@ -58,9 +100,7 @@ export default function ProfilePage() {
           <div className="text-center sm:text-left">
             <h1 className="text-2xl font-extrabold">{displayName}</h1>
             {displayEmail && <p className="text-gray-400 text-sm mt-0.5">{displayEmail}</p>}
-            {!isLoggedIn && (
-              <p className="text-gray-400 text-sm mt-0.5">You're browsing as a guest</p>
-            )}
+            {!isLoggedIn && <p className="text-gray-400 text-sm mt-0.5">You're browsing as a guest</p>}
             <div className="flex flex-wrap items-center gap-3 mt-3">
               {isLoggedIn ? (
                 <span className="bg-amber-400/20 text-amber-400 text-xs font-semibold px-3 py-1 rounded-full border border-amber-400/30">
@@ -91,7 +131,7 @@ export default function ProfilePage() {
           {tabs.map((t) => (
             <button
               key={t.id}
-              onClick={() => setActiveTab(t.id)}
+              onClick={() => { setActiveTab(t.id); setSettingPanel("none"); }}
               className={`flex items-center gap-1.5 px-4 py-3 text-sm font-semibold whitespace-nowrap border-b-2 transition-colors ${
                 activeTab === t.id ? "border-amber-400 text-amber-400" : "border-transparent text-gray-400 hover:text-white"
               }`}
@@ -112,10 +152,10 @@ export default function ProfilePage() {
       </div>
 
       <div className="max-w-5xl mx-auto px-4 py-8">
-        {/* Overview */}
+
+        {/* ── Overview ── */}
         {activeTab === "overview" && (
           <div className="grid md:grid-cols-2 gap-6">
-            {/* Personal info */}
             <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
               <h2 className="font-extrabold text-[#1a2530] mb-4 flex items-center gap-2">
                 <User className="w-4 h-4 text-amber-500" /> Personal Information
@@ -147,7 +187,6 @@ export default function ProfilePage() {
               )}
             </div>
 
-            {/* Quick stats */}
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 {[
@@ -195,10 +234,20 @@ export default function ProfilePage() {
           </div>
         )}
 
-        {/* Orders */}
+        {/* ── Orders ── */}
         {activeTab === "orders" && (
           <div className="space-y-4">
-            <h2 className="font-extrabold text-[#1a2530] text-xl">Order History</h2>
+            <div className="flex items-center justify-between">
+              <h2 className="font-extrabold text-[#1a2530] text-xl">Order History</h2>
+              {orders.length > 0 && (
+                <button
+                  onClick={handleClearOrders}
+                  className="flex items-center gap-1.5 text-xs text-red-500 border border-red-200 bg-red-50 hover:bg-red-100 font-semibold px-3 py-2 rounded-xl transition-colors"
+                >
+                  <Trash2 className="w-3.5 h-3.5" /> Clear History
+                </button>
+              )}
+            </div>
             {orders.length === 0 ? (
               <div className="bg-white rounded-2xl border border-gray-100 p-12 text-center text-gray-400">
                 <ShoppingBag className="w-16 h-16 mx-auto mb-3 opacity-20" />
@@ -237,14 +286,24 @@ export default function ProfilePage() {
           </div>
         )}
 
-        {/* Reservations */}
+        {/* ── Reservations ── */}
         {activeTab === "reservations" && (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="font-extrabold text-[#1a2530] text-xl">My Reservations</h2>
-              <Link to="/reservation" className="text-xs bg-amber-400 hover:bg-amber-300 text-[#1a2530] font-bold px-4 py-2 rounded-full transition-colors">
-                + New Booking
-              </Link>
+              <div className="flex items-center gap-2">
+                {reservations.length > 0 && (
+                  <button
+                    onClick={handleClearReservations}
+                    className="flex items-center gap-1.5 text-xs text-red-500 border border-red-200 bg-red-50 hover:bg-red-100 font-semibold px-3 py-2 rounded-xl transition-colors"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" /> Clear All
+                  </button>
+                )}
+                <Link to="/reservation" className="text-xs bg-amber-400 hover:bg-amber-300 text-[#1a2530] font-bold px-4 py-2 rounded-full transition-colors">
+                  + New Booking
+                </Link>
+              </div>
             </div>
             {reservations.length === 0 ? (
               <div className="bg-white rounded-2xl border border-gray-100 p-12 text-center text-gray-400">
@@ -277,7 +336,7 @@ export default function ProfilePage() {
           </div>
         )}
 
-        {/* Favourites */}
+        {/* ── Favourites ── */}
         {activeTab === "favourites" && (
           <div>
             <h2 className="font-extrabold text-[#1a2530] text-xl mb-5">My Favourites</h2>
@@ -323,17 +382,42 @@ export default function ProfilePage() {
           </div>
         )}
 
-        {/* Settings */}
-        {activeTab === "settings" && (
+        {/* ── Settings ── */}
+        {activeTab === "settings" && settingPanel === "none" && (
           <div className="space-y-5 max-w-lg">
             <h2 className="font-extrabold text-[#1a2530] text-xl">Account Settings</h2>
             {[
-              { icon: <Bell className="w-5 h-5 text-amber-500" />, title: "Notifications", desc: "Order updates, offers & promotions", toggle: true },
-              { icon: <Shield className="w-5 h-5 text-blue-500" />, title: "Privacy & Security", desc: "Manage password and security settings" },
-              { icon: <CreditCard className="w-5 h-5 text-green-500" />, title: "Saved Payment Methods", desc: "Manage your cards and UPI IDs" },
-              { icon: <MapPin className="w-5 h-5 text-red-500" />, title: "Saved Addresses", desc: "Manage delivery addresses" },
+              {
+                icon: <Bell className="w-5 h-5 text-amber-500" />,
+                title: "Notifications",
+                desc: "Order updates, offers & promotions",
+                toggle: true,
+                panel: "none" as SettingPanel,
+              },
+              {
+                icon: <Shield className="w-5 h-5 text-blue-500" />,
+                title: "Privacy & Security",
+                desc: "Manage password and security settings",
+                panel: "privacy" as SettingPanel,
+              },
+              {
+                icon: <CreditCard className="w-5 h-5 text-green-500" />,
+                title: "Saved Payment Methods",
+                desc: "Manage your cards and UPI IDs",
+                panel: "payments" as SettingPanel,
+              },
+              {
+                icon: <MapPin className="w-5 h-5 text-red-500" />,
+                title: "Saved Addresses",
+                desc: "Manage delivery addresses",
+                panel: "addresses" as SettingPanel,
+              },
             ].map((s) => (
-              <div key={s.title} className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex items-center justify-between">
+              <div
+                key={s.title}
+                className={`bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex items-center justify-between ${s.panel !== "none" ? "cursor-pointer hover:border-amber-200 hover:shadow-md transition-all" : ""}`}
+                onClick={() => s.panel !== "none" && setSettingPanel(s.panel)}
+              >
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-gray-50 flex items-center justify-center">{s.icon}</div>
                   <div>
@@ -343,13 +427,13 @@ export default function ProfilePage() {
                 </div>
                 {s.toggle ? (
                   <button
-                    onClick={() => setNotif(!notif)}
+                    onClick={(e) => { e.stopPropagation(); setNotif(!notif); }}
                     className={`w-11 h-6 rounded-full relative transition-colors ${notif ? "bg-amber-400" : "bg-gray-200"}`}
                   >
                     <div className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-all ${notif ? "right-1" : "left-1"}`} />
                   </button>
                 ) : (
-                  <span className="text-gray-300 text-lg">›</span>
+                  <ChevronRight className="w-5 h-5 text-gray-400" />
                 )}
               </div>
             ))}
@@ -371,6 +455,184 @@ export default function ProfilePage() {
                 </button>
               </div>
             )}
+          </div>
+        )}
+
+        {/* ── Privacy & Security Panel ── */}
+        {activeTab === "settings" && settingPanel === "privacy" && (
+          <div className="max-w-lg space-y-5">
+            <button
+              onClick={() => setSettingPanel("none")}
+              className="flex items-center gap-2 text-sm font-semibold text-[#1a2530] hover:text-amber-600 transition-colors mb-2"
+            >
+              <ArrowLeft className="w-4 h-4" /> Back to Settings
+            </button>
+            <div className="flex items-center gap-3 mb-2">
+              <div className="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
+                <Shield className="w-5 h-5 text-blue-600" />
+              </div>
+              <div>
+                <h2 className="font-extrabold text-[#1a2530] text-xl">Privacy & Security</h2>
+                <p className="text-xs text-gray-400">Manage your password and account security</p>
+              </div>
+            </div>
+
+            {privacySaved && (
+              <div className="flex items-center gap-2 bg-green-50 border border-green-200 text-green-700 rounded-xl px-4 py-3 text-sm font-semibold">
+                <CheckCircle2 className="w-4 h-4" /> Password updated successfully!
+              </div>
+            )}
+
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-4">
+              <h3 className="font-bold text-[#1a2530] flex items-center gap-2"><Lock className="w-4 h-4 text-blue-500" /> Change Password</h3>
+              {[
+                { id: "oldPw", label: "Current Password", show: showOldPw, toggle: () => setShowOldPw(!showOldPw) },
+                { id: "newPw", label: "New Password", show: showNewPw, toggle: () => setShowNewPw(!showNewPw) },
+                { id: "confirmPw", label: "Confirm New Password", show: showNewPw, toggle: () => setShowNewPw(!showNewPw) },
+              ].map((f) => (
+                <div key={f.id}>
+                  <label className="block text-sm font-semibold text-gray-700 mb-1.5">{f.label}</label>
+                  <div className="relative">
+                    <input
+                      type={f.show ? "text" : "password"}
+                      value={privacyForm[f.id as keyof typeof privacyForm]}
+                      onChange={(e) => setPrivacyForm({ ...privacyForm, [f.id]: e.target.value })}
+                      placeholder="••••••••"
+                      className="w-full px-4 py-3 pr-10 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+                    />
+                    <button type="button" onClick={f.toggle} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                      {f.show ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+              ))}
+              <button
+                onClick={handlePrivacySave}
+                className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-colors text-sm"
+              >
+                Update Password
+              </button>
+            </div>
+
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+              <h3 className="font-bold text-[#1a2530] mb-4 flex items-center gap-2"><Shield className="w-4 h-4 text-blue-500" /> Security Settings</h3>
+              {[
+                { label: "Two-Factor Authentication", desc: "Add an extra layer of security", enabled: false },
+                { label: "Login Alerts", desc: "Get notified of new logins", enabled: true },
+                { label: "Remember Devices", desc: "Stay logged in on trusted devices", enabled: true },
+              ].map((item) => (
+                <div key={item.label} className="flex items-center justify-between py-3 border-b border-gray-50 last:border-0">
+                  <div>
+                    <p className="text-sm font-semibold text-[#1a2530]">{item.label}</p>
+                    <p className="text-xs text-gray-400">{item.desc}</p>
+                  </div>
+                  <div className={`w-10 h-5 rounded-full relative ${item.enabled ? "bg-amber-400" : "bg-gray-200"}`}>
+                    <div className={`absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-all ${item.enabled ? "right-0.5" : "left-0.5"}`} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* ── Saved Payment Methods Panel ── */}
+        {activeTab === "settings" && settingPanel === "payments" && (
+          <div className="max-w-lg space-y-5">
+            <button
+              onClick={() => setSettingPanel("none")}
+              className="flex items-center gap-2 text-sm font-semibold text-[#1a2530] hover:text-amber-600 transition-colors mb-2"
+            >
+              <ArrowLeft className="w-4 h-4" /> Back to Settings
+            </button>
+            <div className="flex items-center gap-3 mb-2">
+              <div className="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center">
+                <CreditCard className="w-5 h-5 text-green-600" />
+              </div>
+              <div>
+                <h2 className="font-extrabold text-[#1a2530] text-xl">Saved Payment Methods</h2>
+                <p className="text-xs text-gray-400">Manage your cards and UPI IDs</p>
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              {savedCards.map((card) => (
+                <div key={card.id} className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-8 bg-gradient-to-r from-[#1a2530] to-[#2b4a42] rounded-lg flex items-center justify-center">
+                      <CreditCard className="w-5 h-5 text-amber-400" />
+                    </div>
+                    <div>
+                      <p className="font-semibold text-[#1a2530] text-sm">{card.name}</p>
+                      {card.last4 ? (
+                        <p className="text-xs text-gray-400">•••• •••• •••• {card.last4} • Expires {card.expiry}</p>
+                      ) : (
+                        <p className="text-xs text-gray-400">{card.type}</p>
+                      )}
+                    </div>
+                  </div>
+                  <button className="text-xs text-red-500 hover:text-red-700 font-semibold px-3 py-1.5 rounded-lg hover:bg-red-50 transition-colors">
+                    Remove
+                  </button>
+                </div>
+              ))}
+            </div>
+
+            <button className="w-full flex items-center justify-center gap-2 py-3.5 border-2 border-dashed border-amber-300 text-amber-600 font-bold rounded-2xl hover:bg-amber-50 transition-colors text-sm">
+              <Plus className="w-4 h-4" /> Add New Payment Method
+            </button>
+
+            <div className="bg-amber-50 border border-amber-100 rounded-2xl p-4 flex items-start gap-3">
+              <Shield className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
+              <p className="text-xs text-amber-700">Your payment information is encrypted and stored securely. We never store your full card details.</p>
+            </div>
+          </div>
+        )}
+
+        {/* ── Saved Addresses Panel ── */}
+        {activeTab === "settings" && settingPanel === "addresses" && (
+          <div className="max-w-lg space-y-5">
+            <button
+              onClick={() => setSettingPanel("none")}
+              className="flex items-center gap-2 text-sm font-semibold text-[#1a2530] hover:text-amber-600 transition-colors mb-2"
+            >
+              <ArrowLeft className="w-4 h-4" /> Back to Settings
+            </button>
+            <div className="flex items-center gap-3 mb-2">
+              <div className="w-10 h-10 bg-red-100 rounded-xl flex items-center justify-center">
+                <MapPin className="w-5 h-5 text-red-600" />
+              </div>
+              <div>
+                <h2 className="font-extrabold text-[#1a2530] text-xl">Saved Addresses</h2>
+                <p className="text-xs text-gray-400">Manage your delivery addresses</p>
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              {savedAddresses.map((addr) => (
+                <div key={addr.id} className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
+                  <div className="flex items-start justify-between mb-2">
+                    <div className="flex items-center gap-2">
+                      <span className="bg-amber-100 text-amber-700 text-xs font-bold px-2.5 py-1 rounded-full">{addr.label}</span>
+                      {addr.default && (
+                        <span className="bg-green-100 text-green-600 text-xs font-semibold px-2 py-0.5 rounded-full">Default</span>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button className="text-xs text-blue-500 hover:text-blue-700 font-semibold px-2 py-1 rounded-lg hover:bg-blue-50 transition-colors">Edit</button>
+                      <button className="text-xs text-red-500 hover:text-red-700 font-semibold px-2 py-1 rounded-lg hover:bg-red-50 transition-colors">Remove</button>
+                    </div>
+                  </div>
+                  <p className="text-sm text-gray-600 flex items-start gap-2">
+                    <MapPin className="w-3.5 h-3.5 text-gray-400 mt-0.5 flex-shrink-0" />
+                    {addr.address}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <button className="w-full flex items-center justify-center gap-2 py-3.5 border-2 border-dashed border-red-200 text-red-500 font-bold rounded-2xl hover:bg-red-50 transition-colors text-sm">
+              <Plus className="w-4 h-4" /> Add New Address
+            </button>
           </div>
         )}
       </div>

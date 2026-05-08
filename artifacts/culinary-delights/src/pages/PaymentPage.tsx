@@ -23,6 +23,8 @@ export default function PaymentPage() {
   const [payMethod, setPayMethod] = useState("UPI");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [success, setSuccess] = useState(false);
+  const [confirmedTotal, setConfirmedTotal] = useState(0);
+  const [confirmedMethod, setConfirmedMethod] = useState("");
   const [coupon, setCoupon] = useState("");
   const [discount, setDiscount] = useState(0);
   const [orderExpanded, setOrderExpanded] = useState(true);
@@ -69,17 +71,20 @@ export default function PaymentPage() {
     if (!validate()) return;
     const now = new Date();
     const orderId = `#CD${Math.floor(Math.random() * 9000) + 1000}`;
+    const finalTotal = grandTotal;
     addOrder({
       id: orderId,
       date: now.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }),
       items: items.map((i) => ({ name: i.name, price: i.price, qty: i.qty })),
-      total: grandTotal,
+      total: finalTotal,
       payMethod,
       deliveryAddress: form.address,
       status: "Delivered",
     });
-    setSuccess(true);
+    setConfirmedTotal(finalTotal);
+    setConfirmedMethod(payMethod);
     clearCart();
+    setSuccess(true);
   };
 
   if (success) {
@@ -96,8 +101,8 @@ export default function PaymentPage() {
             Your delicious order is on its way.
           </p>
           <div className="bg-gradient-to-br from-[#1a2530] to-[#2b4a42] rounded-2xl p-5 text-left text-sm text-white space-y-2 mb-6">
-            <div className="flex justify-between"><span className="text-gray-400">Order Total</span><span className="font-extrabold text-amber-400 text-base">₹{grandTotal}</span></div>
-            <div className="flex justify-between"><span className="text-gray-400">Payment</span><span className="font-semibold">{payMethod}</span></div>
+            <div className="flex justify-between"><span className="text-gray-400">Order Total</span><span className="font-extrabold text-amber-400 text-base">₹{confirmedTotal}</span></div>
+            <div className="flex justify-between"><span className="text-gray-400">Payment</span><span className="font-semibold">{confirmedMethod}</span></div>
           </div>
           <div className="flex items-center justify-center gap-2 text-xs text-green-600 bg-green-50 rounded-full py-2 px-4 mb-6">
             <Clock className="w-3.5 h-3.5" />

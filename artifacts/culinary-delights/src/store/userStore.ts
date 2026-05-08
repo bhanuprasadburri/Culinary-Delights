@@ -55,6 +55,8 @@ interface UserStore {
 
   addOrder: (order: OrderRecord) => void;
   addReservation: (res: ReservationRecord) => void;
+  clearOrders: () => void;
+  clearReservations: () => void;
 }
 
 const defaultUser: UserProfile = { name: "", email: "", phone: "", address: "" };
@@ -84,6 +86,8 @@ export const useUser = create<UserStore>()(
 
       addOrder: (order) => set((s) => ({ orders: [order, ...s.orders] })),
       addReservation: (res) => set((s) => ({ reservations: [res, ...s.reservations] })),
+      clearOrders: () => set({ orders: [] }),
+      clearReservations: () => set({ reservations: [] }),
     }),
     { name: "culinary-user" }
   )

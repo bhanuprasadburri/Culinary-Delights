@@ -19,7 +19,6 @@ export const categories = [
   { id: "desserts", label: "Desserts", icon: "🍮" },
 ];
 
-// All 80 items — every img URL is unique, no repeats
 export const menuItems: MenuItem[] = [
 
   // ───── Veg Starters ─────
@@ -33,7 +32,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Veg Spring Roll",
     price: 180, rating: 4.3,
-    img: "https://images.unsplash.com/photo-1620702438996-df25d7643fe1?w=500&q=85",
+    img: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=500&q=85",
     category: "vegstarters", veg: true,
     description: "Crispy rolls stuffed with seasoned vegetables",
   },
@@ -47,7 +46,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Cheese Balls",
     price: 210, rating: 4.6,
-    img: "https://images.unsplash.com/photo-1604908550293-be25a9d0d1dd?w=500&q=85",
+    img: "https://images.unsplash.com/photo-1586511925558-a4c6376fe65f?w=500&q=85",
     category: "vegstarters", veg: true,
     description: "Golden fried cheesy bites with herbs",
   },
@@ -61,21 +60,21 @@ export const menuItems: MenuItem[] = [
   {
     name: "Mushroom Tikka",
     price: 200, rating: 4.3,
-    img: "https://images.unsplash.com/photo-1548943487-a2e4e43b4853?w=500&q=85",
+    img: "https://images.unsplash.com/photo-1504979047806-1a40a4c23b2e?w=500&q=85",
     category: "vegstarters", veg: true,
     description: "Marinated mushrooms grilled to perfection",
   },
   {
     name: "Aloo Tikki",
     price: 120, rating: 4.1,
-    img: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=500&q=85",
+    img: "https://images.unsplash.com/photo-1596590380428-d4be95af75d2?w=500&q=85",
     category: "vegstarters", veg: true,
     description: "Spiced potato cakes with chutneys",
   },
   {
     name: "Hara Bhara Kabab",
     price: 160, rating: 4.3,
-    img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=85",
+    img: "https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=500&q=85",
     category: "vegstarters", veg: true,
     description: "Green pea and spinach kebabs",
   },
@@ -112,14 +111,14 @@ export const menuItems: MenuItem[] = [
   {
     name: "Chicken 65",
     price: 260, rating: 4.6,
-    img: "https://images.unsplash.com/photo-1598515214340-b7e4f83a9e48?w=500&q=85",
+    img: "https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?w=500&q=85",
     category: "nonvegstarters",
     description: "Spicy deep-fried chicken with curry leaves",
   },
   {
     name: "Chicken Tikka",
     price: 280, rating: 4.5,
-    img: "https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?w=500&q=85",
+    img: "https://images.unsplash.com/photo-1598515214340-b7e4f83a9e48?w=500&q=85",
     category: "nonvegstarters",
     description: "Smoky grilled chicken in tandoor marinade",
   },
@@ -198,7 +197,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Jeera Rice",
     price: 180, rating: 4.1,
-    img: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500&q=85",
+    img: "https://images.unsplash.com/photo-1536304993881-ff86e0c9b8d1?w=500&q=85",
     category: "vegbiryani", veg: true,
     description: "Simple aromatic cumin-flavored rice",
   },
@@ -226,14 +225,14 @@ export const menuItems: MenuItem[] = [
   {
     name: "Spinach Rice",
     price: 190, rating: 4.2,
-    img: "https://images.unsplash.com/photo-1564834573-4ae4b0a7ae01?w=500&q=85",
+    img: "https://images.unsplash.com/photo-1506354666786-959d6d497f1a?w=500&q=85",
     category: "vegbiryani", veg: true,
     description: "Nutritious palak rice with mild spices",
   },
   {
     name: "Curd Rice",
     price: 130, rating: 4.3,
-    img: "https://images.unsplash.com/photo-1505253758473-96b7015fcd40?w=500&q=85",
+    img: "https://images.unsplash.com/photo-1563245372-f21724e3856d?w=500&q=85",
     category: "vegbiryani", veg: true,
     description: "South Indian style cool curd rice",
   },
@@ -303,11 +302,11 @@ export const menuItems: MenuItem[] = [
     description: "Coastal speciality crab biryani",
   },
   {
-    name: "Turkey Biryani",
-    price: 400, rating: 4.3,
+    name: "Keema Biryani",
+    price: 310, rating: 4.4,
     img: "https://images.unsplash.com/photo-1536040180765-fb7d24e3f9eb?w=500&q=85",
     category: "nonvegbiryani",
-    description: "Rare turkey layered biryani with whole spices",
+    description: "Spiced minced meat layered biryani",
   },
 
   // ───── Fast Foods ─────
@@ -435,7 +434,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Mint Limeade",
     price: 90, rating: 4.5,
-    img: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=500&q=85",
+    img: "https://images.unsplash.com/photo-1615485500704-8e990f9900f7?w=500&q=85",
     category: "softdrinks", veg: true,
     description: "Cooling mint and lime cooler",
   },
@@ -563,11 +562,11 @@ export const menuItems: MenuItem[] = [
     description: "Fresh seasonal fruits with honey drizzle",
   },
   {
-    name: "Rasmalai",
+    name: "Jalebi",
     price: 90, rating: 4.7,
-    img: "https://images.unsplash.com/photo-1602351447937-6f0b12e75c98?w=500&q=85",
+    img: "https://images.unsplash.com/photo-1606755456206-b25206cde27e?w=500&q=85",
     category: "desserts", veg: true,
-    description: "Chilled paneer dumplings in saffron milk",
+    description: "Crispy spiral sweets soaked in sugar syrup",
   },
   {
     name: "Kheer",
@@ -586,7 +585,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Ras Malai",
     price: 90, rating: 4.6,
-    img: "https://images.unsplash.com/photo-1571167530149-c1105da4c2c0?w=500&q=85",
+    img: "https://images.unsplash.com/photo-1602351447937-6f0b12e75c98?w=500&q=85",
     category: "desserts", veg: true,
     description: "Soft paneer in creamy saffron sauce",
   },

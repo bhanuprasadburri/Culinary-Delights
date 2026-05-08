@@ -2,10 +2,10 @@ import { Link } from "wouter";
 import { ChefHat, Heart, Leaf, Star, Trophy, Users, Clock, Award } from "lucide-react";
 
 const chefs = [
-  { name: "Arjun Mehta", role: "Executive Chef", img: "https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=500&q=85", specialty: "North Indian Cuisine", exp: "18 yrs" },
+  { name: "Arjun Mehta", role: "Executive Chef", img: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=500&q=85", specialty: "North Indian Cuisine", exp: "18 yrs" },
   { name: "Priya Nair", role: "Pastry Chef", img: "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=500&q=85", specialty: "Desserts & Baking", exp: "12 yrs" },
-  { name: "Rahul Sharma", role: "Head of Biryanis", img: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500&q=85", specialty: "Dum Biryani", exp: "15 yrs" },
-  { name: "Sunita Rao", role: "Beverage Director", img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&q=85", specialty: "Cocktails & Mocktails", exp: "10 yrs" },
+  { name: "Rahul Sharma", role: "Head of Biryanis", img: "https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?w=500&q=85", specialty: "Dum Biryani", exp: "15 yrs" },
+  { name: "Sunita Rao", role: "Beverage Director", img: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=500&q=85", specialty: "Cocktails & Mocktails", exp: "10 yrs" },
 ];
 
 const values = [
