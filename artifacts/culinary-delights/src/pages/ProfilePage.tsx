@@ -3,8 +3,9 @@ import { Link } from "wouter";
 import {
   User, Mail, Phone, MapPin, Edit3, Save, X, ShoppingBag,
   CalendarDays, Heart, LogOut, Camera, Shield, Bell, CreditCard,
-  Package, UtensilsCrossed, Lock, Eye, EyeOff, Plus, Trash2,
-  ChevronRight, ArrowLeft, CheckCircle2
+  Package, UtensilsCrossed, Lock, Eye, EyeOff,
+  ChevronRight, ArrowLeft, CheckCircle2, Smartphone, Activity,
+  AlertTriangle, Trash2, Info, Key,
 } from "lucide-react";
 import { useUser } from "@/store/userStore";
 
@@ -27,20 +28,15 @@ export default function ProfilePage() {
   // Privacy panel state
   const [showOldPw, setShowOldPw] = useState(false);
   const [showNewPw, setShowNewPw] = useState(false);
-  const [privacyForm, setPrivacyForm] = useState({ oldPw: "", newPw: "", confirmPw: "" });
-  const [privacySaved, setPrivacySaved] = useState(false);
-
-  // Payment methods panel state
-  const [savedCards] = useState([
-    { id: 1, type: "Visa", last4: "4242", expiry: "12/26", name: "Primary Card" },
-    { id: 2, type: "UPI", last4: "", expiry: "", name: "rahul@okicici" },
-  ]);
-
-  // Addresses panel state
-  const [savedAddresses] = useState([
-    { id: 1, label: "Home", address: user.address || "123, MG Road, Bangalore - 560001", default: true },
-    { id: 2, label: "Office", address: "45, Whitefield Tech Park, Bangalore - 560066", default: false },
-  ]);
+  const [showConfirmPw, setShowConfirmPw] = useState(false);
+  const [privacyForm, setPrivacyForm] = useState({ oldPw: "", newPw: "", confirmPw: "", email: user.email || "", phone: user.phone || "" });
+  const [privacySaved, setPrivacySaved] = useState<string | null>(null);
+  const [twoFA, setTwoFA] = useState(false);
+  const [loginAlerts, setLoginAlerts] = useState(true);
+  const [rememberDevices, setRememberDevices] = useState(true);
+  const [marketingEmails, setMarketingEmails] = useState(false);
+  const [dataSharing, setDataSharing] = useState(false);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   const openEdit = () => {
     setEditForm({ ...user });
@@ -57,9 +53,21 @@ export default function ProfilePage() {
       alert("New passwords do not match.");
       return;
     }
-    setPrivacySaved(true);
-    setPrivacyForm({ oldPw: "", newPw: "", confirmPw: "" });
-    setTimeout(() => setPrivacySaved(false), 3000);
+    setPrivacySaved("Password updated successfully!");
+    setPrivacyForm((f) => ({ ...f, oldPw: "", newPw: "", confirmPw: "" }));
+    setTimeout(() => setPrivacySaved(null), 3000);
+  };
+
+  const handleEmailSave = () => {
+    updateProfile({ ...user, email: privacyForm.email });
+    setPrivacySaved("Email updated successfully!");
+    setTimeout(() => setPrivacySaved(null), 3000);
+  };
+
+  const handlePhoneSave = () => {
+    updateProfile({ ...user, phone: privacyForm.phone });
+    setPrivacySaved("Mobile number updated successfully!");
+    setTimeout(() => setPrivacySaved(null), 3000);
   };
 
   const handleClearOrders = () => {
@@ -80,6 +88,19 @@ export default function ProfilePage() {
     { id: "favourites", label: "Favourites", icon: <Heart className="w-4 h-4" /> },
     { id: "settings", label: "Settings", icon: <Shield className="w-4 h-4" /> },
   ];
+
+  const statusStyle = (status: string) => {
+    switch (status) {
+      case "Delivered": return "bg-green-100 text-green-700";
+      case "Preparing": return "bg-amber-100 text-amber-700";
+      case "Out for Delivery": return "bg-blue-100 text-blue-700";
+      case "Cancelled": return "bg-red-100 text-red-600";
+      case "Confirmed": return "bg-green-100 text-green-700";
+      case "Upcoming": return "bg-blue-100 text-blue-600";
+      case "Pending": return "bg-yellow-100 text-yellow-700";
+      default: return "bg-gray-100 text-gray-600";
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#f7f3ee]">
@@ -173,7 +194,7 @@ export default function ProfilePage() {
                     { icon: <User className="w-4 h-4 text-gray-400" />, label: "Name", val: user.name || "—" },
                     { icon: <Mail className="w-4 h-4 text-gray-400" />, label: "Email", val: user.email || "—" },
                     { icon: <Phone className="w-4 h-4 text-gray-400" />, label: "Phone", val: user.phone || "—" },
-                    { icon: <MapPin className="w-4 h-4 text-gray-400" />, label: "Address", val: user.address || "—" },
+                    { icon: <MapPin className="w-4 h-4 text-gray-400" />, label: "Address", val: user.address || "Narasaraopeta, Andhra Pradesh, India" },
                   ].map((f) => (
                     <div key={f.label} className="flex items-start gap-3 p-3 bg-gray-50 rounded-xl">
                       <div className="mt-0.5">{f.icon}</div>
@@ -219,7 +240,7 @@ export default function ProfilePage() {
                     </div>
                     <div className="text-right">
                       <p className="font-extrabold text-amber-500">₹{orders[0].total}</p>
-                      <span className="text-xs text-green-600 bg-green-50 px-2 py-0.5 rounded-full font-semibold">{orders[0].status}</span>
+                      <span className={`text-xs px-2 py-0.5 rounded-full font-semibold ${statusStyle(orders[0].status)}`}>{orders[0].status}</span>
                     </div>
                   </div>
                 </div>
@@ -258,25 +279,32 @@ export default function ProfilePage() {
                 </Link>
               </div>
             ) : (
-              orders.map((o) => (
+              [...orders].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()).map((o) => (
                 <div key={o.id} className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
                   <div className="flex items-start justify-between mb-3">
                     <div>
-                      <p className="font-bold text-[#1a2530]">{o.id}</p>
-                      <p className="text-xs text-gray-400 mt-0.5">{o.date} • {o.payMethod}</p>
+                      <p className="font-bold text-[#1a2530] text-sm">{o.id}</p>
+                      <p className="text-xs text-gray-400 mt-0.5">{o.date}</p>
+                      <p className="text-xs text-gray-400 mt-0.5">{o.payMethod}</p>
                     </div>
                     <div className="text-right">
-                      <span className={`text-xs px-3 py-1 rounded-full font-semibold ${o.status === "Delivered" ? "bg-green-100 text-green-600" : "bg-amber-100 text-amber-600"}`}>
+                      <span className={`text-xs px-3 py-1 rounded-full font-semibold ${statusStyle(o.status)}`}>
                         {o.status}
                       </span>
                       <p className="font-extrabold text-[#1a2530] mt-1">₹{o.total}</p>
                     </div>
                   </div>
-                  <div className="flex flex-wrap gap-2 mb-4">
+                  <div className="flex flex-wrap gap-2 mb-3">
                     {o.items.map((item) => (
                       <span key={item.name} className="text-xs bg-gray-100 text-gray-600 px-3 py-1 rounded-full">{item.name} ×{item.qty}</span>
                     ))}
                   </div>
+                  {o.deliveryAddress && (
+                    <div className="flex items-start gap-1.5 text-xs text-gray-400 mb-3">
+                      <MapPin className="w-3.5 h-3.5 text-gray-400 mt-0.5 flex-shrink-0" />
+                      <span>{o.deliveryAddress}</span>
+                    </div>
+                  )}
                   <div className="flex gap-2">
                     <Link to="/order" className="flex-1 py-2 bg-amber-400 hover:bg-amber-300 text-[#1a2530] text-xs font-bold rounded-xl text-center transition-colors">Reorder</Link>
                   </div>
@@ -320,15 +348,21 @@ export default function ProfilePage() {
                   <div className="w-12 h-12 rounded-2xl bg-amber-50 flex items-center justify-center flex-shrink-0">
                     <CalendarDays className="w-6 h-6 text-amber-500" />
                   </div>
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2">
-                      <p className="font-bold text-[#1a2530]">{r.id}</p>
-                      <span className={`text-xs px-2.5 py-0.5 rounded-full font-semibold ${r.status === "Upcoming" ? "bg-blue-100 text-blue-600" : "bg-green-100 text-green-600"}`}>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <p className="font-bold text-[#1a2530] text-sm">Culinary Delights</p>
+                      <span className="text-xs text-gray-400">·</span>
+                      <p className="text-xs text-gray-400">{r.id}</p>
+                      <span className={`text-xs px-2.5 py-0.5 rounded-full font-semibold ${statusStyle(r.status)}`}>
                         {r.status}
                       </span>
                     </div>
-                    <p className="text-sm text-gray-500 mt-1">{r.date} • {r.time} • {r.adults} adult{r.adults > 1 ? "s" : ""}{r.children > 0 ? ` & ${r.children} children` : ""}</p>
-                    <p className="text-xs text-gray-400 mt-0.5">{r.tableLabel} • {r.payMethod} • ₹{r.total}</p>
+                    <div className="flex flex-wrap gap-x-3 gap-y-0.5 mt-1.5">
+                      <p className="text-sm text-gray-600 flex items-center gap-1"><CalendarDays className="w-3.5 h-3.5 text-gray-400" />{r.date}</p>
+                      <p className="text-sm text-gray-600">{r.time}</p>
+                      <p className="text-sm text-gray-600 flex items-center gap-1"><User className="w-3.5 h-3.5 text-gray-400" />{r.adults} guest{r.adults !== 1 ? "s" : ""}{r.children > 0 ? ` + ${r.children} child` : ""}</p>
+                    </div>
+                    <p className="text-xs text-gray-400 mt-1">{r.tableLabel} · {r.payMethod} · ₹{r.total}</p>
                   </div>
                 </div>
               ))
@@ -397,7 +431,7 @@ export default function ProfilePage() {
               {
                 icon: <Shield className="w-5 h-5 text-blue-500" />,
                 title: "Privacy & Security",
-                desc: "Manage password and security settings",
+                desc: "Password, email, 2FA & account security",
                 panel: "privacy" as SettingPanel,
               },
               {
@@ -409,7 +443,7 @@ export default function ProfilePage() {
               {
                 icon: <MapPin className="w-5 h-5 text-red-500" />,
                 title: "Saved Addresses",
-                desc: "Manage delivery addresses",
+                desc: "View your delivery address",
                 panel: "addresses" as SettingPanel,
               },
             ].map((s) => (
@@ -460,7 +494,7 @@ export default function ProfilePage() {
 
         {/* ── Privacy & Security Panel ── */}
         {activeTab === "settings" && settingPanel === "privacy" && (
-          <div className="max-w-lg space-y-5">
+          <div className="max-w-2xl space-y-5">
             <button
               onClick={() => setSettingPanel("none")}
               className="flex items-center gap-2 text-sm font-semibold text-[#1a2530] hover:text-amber-600 transition-colors mb-2"
@@ -473,64 +507,243 @@ export default function ProfilePage() {
               </div>
               <div>
                 <h2 className="font-extrabold text-[#1a2530] text-xl">Privacy & Security</h2>
-                <p className="text-xs text-gray-400">Manage your password and account security</p>
+                <p className="text-xs text-gray-400">Manage your account security and privacy preferences</p>
               </div>
             </div>
 
             {privacySaved && (
               <div className="flex items-center gap-2 bg-green-50 border border-green-200 text-green-700 rounded-xl px-4 py-3 text-sm font-semibold">
-                <CheckCircle2 className="w-4 h-4" /> Password updated successfully!
+                <CheckCircle2 className="w-4 h-4" /> {privacySaved}
               </div>
             )}
 
+            {/* Change Password */}
             <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-4">
-              <h3 className="font-bold text-[#1a2530] flex items-center gap-2"><Lock className="w-4 h-4 text-blue-500" /> Change Password</h3>
-              {[
-                { id: "oldPw", label: "Current Password", show: showOldPw, toggle: () => setShowOldPw(!showOldPw) },
-                { id: "newPw", label: "New Password", show: showNewPw, toggle: () => setShowNewPw(!showNewPw) },
-                { id: "confirmPw", label: "Confirm New Password", show: showNewPw, toggle: () => setShowNewPw(!showNewPw) },
-              ].map((f) => (
-                <div key={f.id}>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1.5">{f.label}</label>
-                  <div className="relative">
-                    <input
-                      type={f.show ? "text" : "password"}
-                      value={privacyForm[f.id as keyof typeof privacyForm]}
-                      onChange={(e) => setPrivacyForm({ ...privacyForm, [f.id]: e.target.value })}
-                      placeholder="••••••••"
-                      className="w-full px-4 py-3 pr-10 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
-                    />
-                    <button type="button" onClick={f.toggle} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
-                      {f.show ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
-                  </div>
+              <h3 className="font-bold text-[#1a2530] flex items-center gap-2 text-sm"><Lock className="w-4 h-4 text-blue-500" /> Change Password</h3>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-1.5">Current Password</label>
+                <div className="relative">
+                  <input type={showOldPw ? "text" : "password"} value={privacyForm.oldPw}
+                    onChange={(e) => setPrivacyForm({ ...privacyForm, oldPw: e.target.value })}
+                    placeholder="••••••••"
+                    className="w-full px-4 py-3 pr-10 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                  <button type="button" onClick={() => setShowOldPw(!showOldPw)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
+                    {showOldPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
                 </div>
-              ))}
-              <button
-                onClick={handlePrivacySave}
-                className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-colors text-sm"
-              >
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-1.5">New Password</label>
+                <div className="relative">
+                  <input type={showNewPw ? "text" : "password"} value={privacyForm.newPw}
+                    onChange={(e) => setPrivacyForm({ ...privacyForm, newPw: e.target.value })}
+                    placeholder="••••••••"
+                    className="w-full px-4 py-3 pr-10 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                  <button type="button" onClick={() => setShowNewPw(!showNewPw)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
+                    {showNewPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-1.5">Confirm New Password</label>
+                <div className="relative">
+                  <input type={showConfirmPw ? "text" : "password"} value={privacyForm.confirmPw}
+                    onChange={(e) => setPrivacyForm({ ...privacyForm, confirmPw: e.target.value })}
+                    placeholder="••••••••"
+                    className="w-full px-4 py-3 pr-10 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                  <button type="button" onClick={() => setShowConfirmPw(!showConfirmPw)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
+                    {showConfirmPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+              <button onClick={handlePrivacySave} className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-colors text-sm">
                 Update Password
               </button>
             </div>
 
+            {/* Update Email */}
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-4">
+              <h3 className="font-bold text-[#1a2530] flex items-center gap-2 text-sm"><Mail className="w-4 h-4 text-blue-500" /> Update Email</h3>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-1.5">New Email Address</label>
+                <input type="email" value={privacyForm.email}
+                  onChange={(e) => setPrivacyForm({ ...privacyForm, email: e.target.value })}
+                  placeholder="you@example.com"
+                  className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              </div>
+              <button onClick={handleEmailSave} className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-colors text-sm">
+                Update Email
+              </button>
+            </div>
+
+            {/* Update Mobile */}
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-4">
+              <h3 className="font-bold text-[#1a2530] flex items-center gap-2 text-sm"><Phone className="w-4 h-4 text-blue-500" /> Update Mobile Number</h3>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-1.5">Mobile Number</label>
+                <input type="tel" value={privacyForm.phone}
+                  onChange={(e) => setPrivacyForm({ ...privacyForm, phone: e.target.value })}
+                  placeholder="+91 XXXXX XXXXX"
+                  className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              </div>
+              <button onClick={handlePhoneSave} className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-colors text-sm">
+                Update Mobile
+              </button>
+            </div>
+
+            {/* Two-Factor Authentication */}
             <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-              <h3 className="font-bold text-[#1a2530] mb-4 flex items-center gap-2"><Shield className="w-4 h-4 text-blue-500" /> Security Settings</h3>
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="font-bold text-[#1a2530] flex items-center gap-2 text-sm"><Key className="w-4 h-4 text-blue-500" /> Two-Factor Authentication</h3>
+                <button
+                  onClick={() => setTwoFA(!twoFA)}
+                  className={`w-11 h-6 rounded-full relative transition-colors ${twoFA ? "bg-blue-500" : "bg-gray-200"}`}
+                >
+                  <div className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-all ${twoFA ? "right-1" : "left-1"}`} />
+                </button>
+              </div>
+              <p className="text-xs text-gray-500">Add an extra layer of security to your account. When enabled, you'll need to enter a verification code in addition to your password when signing in.</p>
+              {twoFA && (
+                <div className="mt-3 bg-blue-50 border border-blue-100 rounded-xl px-4 py-3 flex items-start gap-2">
+                  <Info className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                  <p className="text-xs text-blue-700">2FA setup via authenticator app coming soon. You'll receive a verification link at your registered email.</p>
+                </div>
+              )}
+            </div>
+
+            {/* Security Settings */}
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+              <h3 className="font-bold text-[#1a2530] mb-4 flex items-center gap-2 text-sm"><Shield className="w-4 h-4 text-blue-500" /> Security Settings</h3>
               {[
-                { label: "Two-Factor Authentication", desc: "Add an extra layer of security", enabled: false },
-                { label: "Login Alerts", desc: "Get notified of new logins", enabled: true },
-                { label: "Remember Devices", desc: "Stay logged in on trusted devices", enabled: true },
+                { label: "Login Alerts", desc: "Get notified of new logins via email", val: loginAlerts, set: setLoginAlerts },
+                { label: "Remember Devices", desc: "Stay logged in on trusted devices", val: rememberDevices, set: setRememberDevices },
               ].map((item) => (
                 <div key={item.label} className="flex items-center justify-between py-3 border-b border-gray-50 last:border-0">
                   <div>
                     <p className="text-sm font-semibold text-[#1a2530]">{item.label}</p>
                     <p className="text-xs text-gray-400">{item.desc}</p>
                   </div>
-                  <div className={`w-10 h-5 rounded-full relative ${item.enabled ? "bg-amber-400" : "bg-gray-200"}`}>
-                    <div className={`absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-all ${item.enabled ? "right-0.5" : "left-0.5"}`} />
-                  </div>
+                  <button
+                    onClick={() => item.set(!item.val)}
+                    className={`w-10 h-5 rounded-full relative transition-colors ${item.val ? "bg-amber-400" : "bg-gray-200"}`}
+                  >
+                    <div className={`absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-all ${item.val ? "right-0.5" : "left-0.5"}`} />
+                  </button>
                 </div>
               ))}
+            </div>
+
+            {/* Login Activity */}
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+              <h3 className="font-bold text-[#1a2530] mb-4 flex items-center gap-2 text-sm"><Activity className="w-4 h-4 text-blue-500" /> Login Activity</h3>
+              {[
+                { device: "Chrome on Windows", location: "Narasaraopeta, AP", time: "Today, 10:32 AM", current: true },
+                { device: "Safari on iPhone", location: "Narasaraopeta, AP", time: "Yesterday, 8:15 PM", current: false },
+              ].map((session, i) => (
+                <div key={i} className="flex items-start justify-between py-3 border-b border-gray-50 last:border-0">
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center mt-0.5">
+                      <Smartphone className="w-4 h-4 text-gray-500" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-[#1a2530]">{session.device}</p>
+                      <p className="text-xs text-gray-400">{session.location} · {session.time}</p>
+                    </div>
+                  </div>
+                  {session.current ? (
+                    <span className="text-xs bg-green-100 text-green-700 font-semibold px-2 py-0.5 rounded-full">Current</span>
+                  ) : (
+                    <button className="text-xs text-red-500 hover:text-red-700 font-semibold">Revoke</button>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {/* Device Management */}
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+              <h3 className="font-bold text-[#1a2530] mb-4 flex items-center gap-2 text-sm"><Smartphone className="w-4 h-4 text-blue-500" /> Device Management</h3>
+              <p className="text-xs text-gray-500 mb-3">Manage devices that have access to your account. Removing a device will sign it out immediately.</p>
+              {[
+                { name: "This Device", desc: "Chrome · Windows · Narasaraopeta", trusted: true },
+                { name: "iPhone 13", desc: "Safari · iOS · Last active yesterday", trusted: true },
+              ].map((device, i) => (
+                <div key={i} className="flex items-center justify-between py-3 border-b border-gray-50 last:border-0">
+                  <div className="flex items-center gap-3">
+                    <Smartphone className="w-4 h-4 text-gray-400" />
+                    <div>
+                      <p className="text-sm font-semibold text-[#1a2530]">{device.name}</p>
+                      <p className="text-xs text-gray-400">{device.desc}</p>
+                    </div>
+                  </div>
+                  {device.trusted && i === 0 ? (
+                    <span className="text-xs bg-green-100 text-green-700 font-semibold px-2 py-0.5 rounded-full">Current</span>
+                  ) : (
+                    <button className="text-xs text-red-500 hover:text-red-700 font-semibold">Remove</button>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {/* Privacy Preferences */}
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+              <h3 className="font-bold text-[#1a2530] mb-4 flex items-center gap-2 text-sm"><Shield className="w-4 h-4 text-blue-500" /> Privacy Preferences</h3>
+              {[
+                { label: "Marketing Emails", desc: "Receive offers and promotions by email", val: marketingEmails, set: setMarketingEmails },
+                { label: "Data Sharing", desc: "Share usage data to improve our service", val: dataSharing, set: setDataSharing },
+              ].map((item) => (
+                <div key={item.label} className="flex items-center justify-between py-3 border-b border-gray-50 last:border-0">
+                  <div>
+                    <p className="text-sm font-semibold text-[#1a2530]">{item.label}</p>
+                    <p className="text-xs text-gray-400">{item.desc}</p>
+                  </div>
+                  <button
+                    onClick={() => item.set(!item.val)}
+                    className={`w-10 h-5 rounded-full relative transition-colors ${item.val ? "bg-amber-400" : "bg-gray-200"}`}
+                  >
+                    <div className={`absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-all ${item.val ? "right-0.5" : "left-0.5"}`} />
+                  </button>
+                </div>
+              ))}
+            </div>
+
+            {/* Account Security Tips */}
+            <div className="bg-blue-50 border border-blue-100 rounded-2xl p-5">
+              <h3 className="font-bold text-blue-800 flex items-center gap-2 text-sm mb-3"><Info className="w-4 h-4" /> Account Security Tips</h3>
+              <ul className="space-y-2">
+                {[
+                  "Use a strong password with at least 12 characters, including uppercase, numbers, and symbols.",
+                  "Never share your password or OTP with anyone, including Culinary Delights support.",
+                  "Enable Two-Factor Authentication for an extra layer of protection.",
+                  "Review your login activity regularly and revoke sessions you don't recognise.",
+                  "Keep your registered email and mobile number up to date.",
+                ].map((tip, i) => (
+                  <li key={i} className="flex items-start gap-2 text-xs text-blue-700">
+                    <CheckCircle2 className="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-blue-500" />
+                    {tip}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Delete Account */}
+            <div className="bg-red-50 border border-red-200 rounded-2xl p-5">
+              <div className="flex items-start justify-between">
+                <div className="flex items-start gap-3">
+                  <div className="w-10 h-10 bg-red-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <AlertTriangle className="w-5 h-5 text-red-500" />
+                  </div>
+                  <div>
+                    <p className="font-bold text-red-700 text-sm">Delete Account</p>
+                    <p className="text-xs text-red-400 mt-0.5">Permanently delete your account and all associated data. This action cannot be undone.</p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => setShowDeleteConfirm(true)}
+                  className="text-xs text-red-600 font-bold border border-red-300 px-3 py-2 rounded-xl hover:bg-red-100 transition-colors whitespace-nowrap ml-3"
+                >
+                  Delete
+                </button>
+              </div>
             </div>
           </div>
         )}
@@ -550,36 +763,34 @@ export default function ProfilePage() {
               </div>
               <div>
                 <h2 className="font-extrabold text-[#1a2530] text-xl">Saved Payment Methods</h2>
-                <p className="text-xs text-gray-400">Manage your cards and UPI IDs</p>
+                <p className="text-xs text-gray-400">Your saved cards and UPI IDs</p>
               </div>
             </div>
 
-            <div className="space-y-3">
-              {savedCards.map((card) => (
-                <div key={card.id} className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-8 bg-gradient-to-r from-[#1a2530] to-[#2b4a42] rounded-lg flex items-center justify-center">
-                      <CreditCard className="w-5 h-5 text-amber-400" />
-                    </div>
-                    <div>
-                      <p className="font-semibold text-[#1a2530] text-sm">{card.name}</p>
-                      {card.last4 ? (
-                        <p className="text-xs text-gray-400">•••• •••• •••• {card.last4} • Expires {card.expiry}</p>
-                      ) : (
-                        <p className="text-xs text-gray-400">{card.type}</p>
-                      )}
-                    </div>
-                  </div>
-                  <button className="text-xs text-red-500 hover:text-red-700 font-semibold px-3 py-1.5 rounded-lg hover:bg-red-50 transition-colors">
-                    Remove
-                  </button>
+            {/* Empty state — no saved payment methods */}
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-12 text-center">
+              <CreditCard className="w-16 h-16 mx-auto mb-3 text-gray-200" />
+              <p className="font-bold text-gray-500 text-base">No saved payment methods</p>
+              <p className="text-xs text-gray-400 mt-1 mb-4 max-w-xs mx-auto">
+                Your payment methods will appear here after completing a payment. We support Credit Card, Debit Card, UPI, Net Banking, and Wallets.
+              </p>
+            </div>
+
+            {/* Supported methods info */}
+            <div className="grid grid-cols-2 gap-3">
+              {[
+                { icon: "💳", label: "Credit Card" },
+                { icon: "🏦", label: "Debit Card" },
+                { icon: "📱", label: "UPI" },
+                { icon: "🌐", label: "Net Banking" },
+                { icon: "👛", label: "Wallets" },
+              ].map((m) => (
+                <div key={m.label} className="bg-white rounded-xl border border-gray-100 px-4 py-3 flex items-center gap-2.5 shadow-sm">
+                  <span className="text-xl">{m.icon}</span>
+                  <span className="text-sm font-semibold text-[#1a2530]">{m.label}</span>
                 </div>
               ))}
             </div>
-
-            <button className="w-full flex items-center justify-center gap-2 py-3.5 border-2 border-dashed border-amber-300 text-amber-600 font-bold rounded-2xl hover:bg-amber-50 transition-colors text-sm">
-              <Plus className="w-4 h-4" /> Add New Payment Method
-            </button>
 
             <div className="bg-amber-50 border border-amber-100 rounded-2xl p-4 flex items-start gap-3">
               <Shield className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
@@ -603,36 +814,20 @@ export default function ProfilePage() {
               </div>
               <div>
                 <h2 className="font-extrabold text-[#1a2530] text-xl">Saved Addresses</h2>
-                <p className="text-xs text-gray-400">Manage your delivery addresses</p>
+                <p className="text-xs text-gray-400">Your default delivery address</p>
               </div>
             </div>
 
-            <div className="space-y-3">
-              {savedAddresses.map((addr) => (
-                <div key={addr.id} className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
-                  <div className="flex items-start justify-between mb-2">
-                    <div className="flex items-center gap-2">
-                      <span className="bg-amber-100 text-amber-700 text-xs font-bold px-2.5 py-1 rounded-full">{addr.label}</span>
-                      {addr.default && (
-                        <span className="bg-green-100 text-green-600 text-xs font-semibold px-2 py-0.5 rounded-full">Default</span>
-                      )}
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <button className="text-xs text-blue-500 hover:text-blue-700 font-semibold px-2 py-1 rounded-lg hover:bg-blue-50 transition-colors">Edit</button>
-                      <button className="text-xs text-red-500 hover:text-red-700 font-semibold px-2 py-1 rounded-lg hover:bg-red-50 transition-colors">Remove</button>
-                    </div>
-                  </div>
-                  <p className="text-sm text-gray-600 flex items-start gap-2">
-                    <MapPin className="w-3.5 h-3.5 text-gray-400 mt-0.5 flex-shrink-0" />
-                    {addr.address}
-                  </p>
-                </div>
-              ))}
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
+              <div className="flex items-center gap-2 mb-3">
+                <span className="bg-amber-100 text-amber-700 text-xs font-bold px-2.5 py-1 rounded-full">Home</span>
+                <span className="bg-green-100 text-green-600 text-xs font-semibold px-2 py-0.5 rounded-full">Default</span>
+              </div>
+              <p className="text-sm text-gray-700 flex items-start gap-2">
+                <MapPin className="w-4 h-4 text-gray-400 mt-0.5 flex-shrink-0" />
+                Narasaraopeta, Andhra Pradesh, India
+              </p>
             </div>
-
-            <button className="w-full flex items-center justify-center gap-2 py-3.5 border-2 border-dashed border-red-200 text-red-500 font-bold rounded-2xl hover:bg-red-50 transition-colors text-sm">
-              <Plus className="w-4 h-4" /> Add New Address
-            </button>
           </div>
         )}
       </div>
@@ -671,6 +866,37 @@ export default function ProfilePage() {
               </button>
               <button onClick={saveProfile} className="flex-1 flex items-center justify-center gap-2 py-3 bg-amber-400 hover:bg-amber-300 text-[#1a2530] font-bold rounded-full transition-all text-sm">
                 <Save className="w-4 h-4" /> Save Changes
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Delete Account Confirmation Modal */}
+      {showDeleteConfirm && (
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center px-4">
+          <div className="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-sm">
+            <div className="flex flex-col items-center text-center mb-5">
+              <div className="w-14 h-14 bg-red-100 rounded-full flex items-center justify-center mb-3">
+                <AlertTriangle className="w-7 h-7 text-red-500" />
+              </div>
+              <h3 className="font-extrabold text-[#1a2530] text-lg">Delete Account?</h3>
+              <p className="text-sm text-gray-500 mt-2">
+                This will permanently delete your account, order history, reservations, and all saved data. This action <strong>cannot be undone</strong>.
+              </p>
+            </div>
+            <div className="flex gap-3">
+              <button
+                onClick={() => setShowDeleteConfirm(false)}
+                className="flex-1 py-3 border-2 border-gray-200 text-gray-600 font-bold rounded-full hover:border-gray-300 transition-colors text-sm"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={() => { setShowDeleteConfirm(false); logout(); }}
+                className="flex-1 py-3 bg-red-500 hover:bg-red-600 text-white font-bold rounded-full transition-colors text-sm"
+              >
+                Delete Account
               </button>
             </div>
           </div>

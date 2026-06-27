@@ -165,6 +165,28 @@ export default function OrderMenuPage() {
                       {item.description && (
                         <p className="text-xs text-gray-500 mt-1 leading-relaxed line-clamp-2">{item.description}</p>
                       )}
+                      {item.tags && item.tags.length > 0 && (
+                        <div className="flex flex-wrap gap-1 mt-2">
+                          {item.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                                tag === "Non-Veg"
+                                  ? "bg-red-100 text-red-600"
+                                  : tag === "Veg"
+                                  ? "bg-green-100 text-green-700"
+                                  : tag === "Beverage"
+                                  ? "bg-blue-100 text-blue-600"
+                                  : tag === "Dessert"
+                                  ? "bg-pink-100 text-pink-600"
+                                  : "bg-amber-100 text-amber-700"
+                              }`}
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
                       <div className="flex items-center justify-between mt-3">
                         <p className="text-lg font-extrabold text-[#1a2530]">₹{item.price}</p>
                         {inCart ? (

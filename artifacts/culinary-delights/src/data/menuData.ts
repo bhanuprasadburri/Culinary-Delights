@@ -6,6 +6,7 @@ export interface MenuItem {
   category: string;
   description?: string;
   veg?: boolean;
+  tags?: string[];
 }
 
 export const categories = [
@@ -28,6 +29,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=500&q=85",
     category: "vegstarters", veg: true,
     description: "Grilled cottage cheese marinated in spiced yogurt",
+    tags: ["Veg", "Starter"],
   },
   {
     name: "Veg Spring Roll",
@@ -35,6 +37,7 @@ export const menuItems: MenuItem[] = [
     img: "https://www.tarladalal.com/cdn-cgi/image/width=800,format=webp,quality=65/media/recipe/mainphoto/2024/12/18/Spring_Rolls.webp",
     category: "vegstarters", veg: true,
     description: "Crispy rolls stuffed with seasoned vegetables",
+    tags: ["Veg", "Starter"],
   },
   {
     name: "Gobi Manchurian",
@@ -42,6 +45,7 @@ export const menuItems: MenuItem[] = [
     img: "https://www.veganricha.com/wp-content/uploads/2021/06/Gobi-Manchurian-5661.jpg",
     category: "vegstarters", veg: true,
     description: "Cauliflower fritters in Indo-Chinese sauce",
+    tags: ["Veg", "Starter"],
   },
   {
     name: "Cheese Balls",
@@ -49,6 +53,7 @@ export const menuItems: MenuItem[] = [
     img: "https://vargasavourrecipes.com/wp-content/uploads/2025/03/Fried-Cheese-Balls-6.jpg",
     category: "vegstarters", veg: true,
     description: "Golden fried cheesy bites with herbs",
+    tags: ["Veg", "Starter"],
   },
   {
     name: "Crispy Corn",
@@ -56,6 +61,7 @@ export const menuItems: MenuItem[] = [
     img: "https://flavorquotient.com/wp-content/uploads/2019/03/Crispy-Fried-Corn-FQ-4-1042.jpg",
     category: "vegstarters", veg: true,
     description: "Sweet corn tossed in spicy seasoning",
+    tags: ["Veg", "Starter"],
   },
   {
     name: "Mushroom Tikka",
@@ -63,6 +69,7 @@ export const menuItems: MenuItem[] = [
     img: "https://pipingpotcurry.com/wp-content/uploads/2022/10/Tandoori-Mushroom-Tikka-Air-Fryer-indian-recipe-Piping-Pot-Curry-720x720.jpg",
     category: "vegstarters", veg: true,
     description: "Marinated mushrooms grilled to perfection",
+    tags: ["Veg", "Starter"],
   },
   {
     name: "Aloo Tikki",
@@ -70,6 +77,7 @@ export const menuItems: MenuItem[] = [
     img: "https://www.funfoodfrolic.com/wp-content/uploads/2015/09/Aloo-Tikki-Chaat-Recipe-2-683x1024.jpg",
     category: "vegstarters", veg: true,
     description: "Spiced potato cakes with chutneys",
+    tags: ["Veg", "Starter"],
   },
   {
     name: "Hara Bhara Kabab",
@@ -77,6 +85,7 @@ export const menuItems: MenuItem[] = [
     img: "https://mydaintykitchen.com/wp-content/uploads/2023/10/hara-bhara-kabab.jpg",
     category: "vegstarters", veg: true,
     description: "Green pea and spinach kebabs",
+    tags: ["Veg", "Starter"],
   },
   {
     name: "Veg Nachos",
@@ -84,6 +93,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?w=500&q=85",
     category: "vegstarters", veg: true,
     description: "Crispy nachos loaded with salsa and cheese",
+    tags: ["Veg", "Starter"],
   },
   {
     name: "Dahi Puri",
@@ -91,6 +101,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=500&q=85",
     category: "vegstarters", veg: true,
     description: "Crispy puris filled with yogurt and chutneys",
+    tags: ["Veg", "Starter"],
   },
 
   // ───── Non-Veg Starters ─────
@@ -100,6 +111,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=500&q=85",
     category: "nonvegstarters",
     description: "Succulent minced mutton skewers",
+    tags: ["Non-Veg", "Starter"],
   },
   {
     name: "Chicken Lollipop",
@@ -107,6 +119,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=500&q=85",
     category: "nonvegstarters",
     description: "Crispy marinated chicken wings",
+    tags: ["Non-Veg", "Starter"],
   },
   {
     name: "Chicken 65",
@@ -114,6 +127,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?w=500&q=85",
     category: "nonvegstarters",
     description: "Spicy deep-fried chicken with curry leaves",
+    tags: ["Non-Veg", "Starter"],
   },
   {
     name: "Chicken Tikka",
@@ -121,6 +135,7 @@ export const menuItems: MenuItem[] = [
     img: "https://pipingpotcurry.com/wp-content/uploads/2022/06/indian-chicken-marinade-Piping-Pot-Curry-3-2.jpg",
     category: "nonvegstarters",
     description: "Smoky grilled chicken in tandoor marinade",
+    tags: ["Non-Veg", "Starter"],
   },
   {
     name: "Fish Fry",
@@ -128,6 +143,7 @@ export const menuItems: MenuItem[] = [
     img: "https://happietrio.com/wp-content/uploads/2024/01/coastalfishfryyt-1024x681.jpg",
     category: "nonvegstarters",
     description: "Crispy golden fried fish with coastal spices",
+    tags: ["Non-Veg", "Starter"],
   },
   {
     name: "Prawn Koliwada",
@@ -135,6 +151,7 @@ export const menuItems: MenuItem[] = [
     img: "https://www.theloveofspice.com/wp-content/uploads/2020/10/prawns-koliwada.jpg",
     category: "nonvegstarters",
     description: "Coastal-style fried prawns with tangy chutney",
+    tags: ["Non-Veg", "Starter"],
   },
   {
     name: "Tandoori Chicken",
@@ -142,6 +159,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=500&q=85",
     category: "nonvegstarters",
     description: "Classic tandoori half chicken, smoky and tender",
+    tags: ["Non-Veg", "Starter"],
   },
   {
     name: "Chicken Wings",
@@ -149,6 +167,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=500&q=85",
     category: "nonvegstarters",
     description: "Spicy glazed chicken wings with dipping sauce",
+    tags: ["Non-Veg", "Starter"],
   },
   {
     name: "Seekh Kabab",
@@ -156,6 +175,7 @@ export const menuItems: MenuItem[] = [
     img: "https://www.thespruceeats.com/thmb/ztF4YWt-rkIZfw8wVODEry7uyB0=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/seekh-kabab-kebabs-on-skewers-1957575-step-07-5c5f87027af24546bc914df351c1ef32.jpg",
     category: "nonvegstarters",
     description: "Minced lamb skewers with aromatic spices",
+    tags: ["Non-Veg", "Starter"],
   },
   {
     name: "Egg Devil",
@@ -163,15 +183,17 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=500&q=85",
     category: "nonvegstarters",
     description: "Crispy fried eggs with spiced filling",
+    tags: ["Non-Veg", "Starter"],
   },
 
   // ───── Veg Biryanis ─────
   {
     name: "Veg Biryani",
     price: 220, rating: 4.3,
-    img: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=500&q=85",
+    img: "https://www.vegrecipesofindia.com/wp-content/uploads/2020/08/veg-biryani-recipe-1.jpg",
     category: "vegbiryani", veg: true,
     description: "Fragrant basmati rice with seasonal vegetables",
+    tags: ["Veg", "Biryani"],
   },
   {
     name: "Paneer Biryani",
@@ -179,6 +201,7 @@ export const menuItems: MenuItem[] = [
     img: "https://www.vegrecipesofindia.com/wp-content/uploads/2015/03/paneer-biryani-recipe28.jpg",
     category: "vegbiryani", veg: true,
     description: "Aromatic rice layered with paneer and spices",
+    tags: ["Veg", "Biryani"],
   },
   {
     name: "Mushroom Biryani",
@@ -186,13 +209,15 @@ export const menuItems: MenuItem[] = [
     img: "https://www.vegrecipesofindia.com/wp-content/uploads/2012/08/mushroom-biryani-recipe18.jpg",
     category: "vegbiryani", veg: true,
     description: "Earthy mushroom biryani with herbs",
+    tags: ["Veg", "Biryani"],
   },
   {
     name: "Kaju Biryani",
     price: 260, rating: 4.5,
-    img: "https://images.unsplash.com/photo-1596797038530-2c107229654b?w=500&q=85",
+    img: "https://www.vegrecipesofindia.com/wp-content/uploads/2021/04/kaju-biryani-recipe.jpg",
     category: "vegbiryani", veg: true,
     description: "Rich biryani with cashews and saffron",
+    tags: ["Veg", "Biryani"],
   },
   {
     name: "Jeera Rice",
@@ -200,6 +225,7 @@ export const menuItems: MenuItem[] = [
     img: "https://profusioncurry.com/wp-content/uploads/2023/05/Jeera-rice-in-instant-pot-Indian-cumin-rice-in-a-bowl.jpg",
     category: "vegbiryani", veg: true,
     description: "Simple aromatic cumin-flavored rice",
+    tags: ["Veg", "Rice"],
   },
   {
     name: "Soya Biryani",
@@ -207,6 +233,7 @@ export const menuItems: MenuItem[] = [
     img: "https://www.sharmispassions.com/wp-content/uploads/2020/12/8188113940_26d73bb30f_o.jpg",
     category: "vegbiryani", veg: true,
     description: "Protein-rich soya chunks biryani",
+    tags: ["Veg", "Biryani"],
   },
   {
     name: "Peas Pulao",
@@ -214,13 +241,15 @@ export const menuItems: MenuItem[] = [
     img: "https://hebbarskitchen.com/wp-content/uploads/2024/02/Matar-Pulao-Recipe-Green-Peas-Pulao-Recipe-Matar-Rice-Green-Peas-Pulav-16-1024x1024.jpeg",
     category: "vegbiryani", veg: true,
     description: "Light and aromatic green peas pulao",
+    tags: ["Veg", "Rice"],
   },
   {
     name: "Corn Biryani",
     price: 200, rating: 4.0,
-    img: "https://media.istockphoto.com/id/1192937183/photo/biryani-rice-indian-basmati-rice-curry-vegetables-and-spices-indian-kitchen.jpg?s=612x612&w=0&k=20&c=Pgwhn5q8LT1_4YvCMdLa5zivIiNl9WDgC-6lrEJY4P8=",
+    img: "https://www.vegrecipesofindia.com/wp-content/uploads/2020/04/corn-rice-recipe.jpg",
     category: "vegbiryani", veg: true,
     description: "Sweet corn and vegetable biryani",
+    tags: ["Veg", "Biryani"],
   },
   {
     name: "Spinach Rice",
@@ -228,6 +257,7 @@ export const menuItems: MenuItem[] = [
     img: "https://i0.wp.com/cookingwithpree.com/wp-content/uploads/2020/09/spinach-rice-8.jpg?resize=610,407&ssl=1",
     category: "vegbiryani", veg: true,
     description: "Nutritious palak rice with mild spices",
+    tags: ["Veg", "Rice"],
   },
   {
     name: "Curd Rice",
@@ -235,15 +265,17 @@ export const menuItems: MenuItem[] = [
     img: "https://www.cookwithkushi.com/wp-content/uploads/2023/07/easy_Indian_curd_rice_mosaranna.jpg",
     category: "vegbiryani", veg: true,
     description: "South Indian style cool curd rice",
+    tags: ["Veg", "Rice"],
   },
 
   // ───── Non-Veg Biryanis ─────
   {
     name: "Chicken Biryani",
     price: 280, rating: 4.6,
-    img: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=500&q=85",
+    img: "https://www.indianhealthyrecipes.com/wp-content/uploads/2022/02/chicken-biryani-recipe.jpg",
     category: "nonvegbiryani",
     description: "Classic chicken biryani with saffron",
+    tags: ["Non-Veg", "Biryani"],
   },
   {
     name: "Mutton Biryani",
@@ -251,13 +283,15 @@ export const menuItems: MenuItem[] = [
     img: "https://eastindianrecipes.net/wp-content/uploads/2020/12/Mutton-Biryani-recipe-Dum-1-683x1024.jpg",
     category: "nonvegbiryani",
     description: "Slow-cooked mutton biryani — a signature dish",
+    tags: ["Non-Veg", "Biryani"],
   },
   {
     name: "Hyderabadi Biryani",
     price: 350, rating: 4.3,
-    img: "https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=500&q=85",
+    img: "https://pipingpotcurry.com/wp-content/uploads/2018/05/Hyderabadi-Chicken-Biryani-Piping-Pot-Curry-2.jpg",
     category: "nonvegbiryani",
     description: "Authentic Hyderabadi dum biryani",
+    tags: ["Non-Veg", "Biryani"],
   },
   {
     name: "Fish Biryani",
@@ -265,13 +299,15 @@ export const menuItems: MenuItem[] = [
     img: "https://onestophalal.com/cdn/shop/articles/fish_biryani-1701906057159_1200x.jpg?v=1701906108",
     category: "nonvegbiryani",
     description: "Coastal-style fish biryani with raita",
+    tags: ["Non-Veg", "Biryani"],
   },
   {
     name: "Prawn Biryani",
     price: 380, rating: 4.7,
-    img: "https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=500&q=85",
+    img: "https://www.indianhealthyrecipes.com/wp-content/uploads/2021/11/prawn-biryani-1.jpg",
     category: "nonvegbiryani",
     description: "Juicy prawns layered in spiced rice",
+    tags: ["Non-Veg", "Biryani"],
   },
   {
     name: "Egg Biryani",
@@ -279,6 +315,7 @@ export const menuItems: MenuItem[] = [
     img: "https://www.islandsmile.org/wp-content/uploads/2020/09/Snapshot_35.jpg",
     category: "nonvegbiryani",
     description: "Flavorful egg biryani with boiled eggs",
+    tags: ["Non-Veg", "Biryani"],
   },
   {
     name: "Lamb Biryani",
@@ -286,6 +323,7 @@ export const menuItems: MenuItem[] = [
     img: "https://spicecravings.com/wp-content/uploads/2017/11/Lamb-Dum-Biryani-448x1024.jpg",
     category: "nonvegbiryani",
     description: "Tender lamb slow-cooked in aromatic rice",
+    tags: ["Non-Veg", "Biryani"],
   },
   {
     name: "Chicken Dum Biryani",
@@ -293,6 +331,7 @@ export const menuItems: MenuItem[] = [
     img: "https://www.indianhealthyrecipes.com/wp-content/uploads/2012/10/chicken-dum-biryani-recipe-14.jpg",
     category: "nonvegbiryani",
     description: "Sealed pot dum-style chicken biryani",
+    tags: ["Non-Veg", "Biryani"],
   },
   {
     name: "Crab Biryani",
@@ -300,6 +339,7 @@ export const menuItems: MenuItem[] = [
     img: "https://thumbs.dreamstime.com/b/homemade-delicious-sea-food-biryani-prawns-shrimps-fish-exotic-spices-herbs-prawns-seafood-fish-biryani-famous-indian-128235479.jpg",
     category: "nonvegbiryani",
     description: "Coastal speciality crab biryani",
+    tags: ["Non-Veg", "Biryani"],
   },
   {
     name: "Keema Biryani",
@@ -307,6 +347,7 @@ export const menuItems: MenuItem[] = [
     img: "https://pipingpotcurry.com/wp-content/uploads/2023/06/Keema-Pulao-Recipe-Piping-Pot-Curry.jpg",
     category: "nonvegbiryani",
     description: "Spiced minced meat layered biryani",
+    tags: ["Non-Veg", "Biryani"],
   },
 
   // ───── Fast Foods ─────
@@ -316,6 +357,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&q=85",
     category: "fastfoods", veg: true,
     description: "Wood-fired pizza with fresh mozzarella",
+    tags: ["Veg", "Main Course"],
   },
   {
     name: "Chicken Burger",
@@ -323,6 +365,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=85",
     category: "fastfoods",
     description: "Crispy chicken patty with fresh veggies",
+    tags: ["Non-Veg", "Main Course"],
   },
   {
     name: "French Fries",
@@ -330,6 +373,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=500&q=85",
     category: "fastfoods", veg: true,
     description: "Golden crispy fries with seasoning",
+    tags: ["Veg", "Starter"],
   },
   {
     name: "Club Sandwich",
@@ -337,6 +381,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500&q=85",
     category: "fastfoods", veg: true,
     description: "Triple-decker club sandwich",
+    tags: ["Veg", "Main Course"],
   },
   {
     name: "Veg Burger",
@@ -344,6 +389,7 @@ export const menuItems: MenuItem[] = [
     img: "https://www.vegrecipesofindia.com/wp-content/uploads/2015/05/veg-burger-recipe25.jpg",
     category: "fastfoods", veg: true,
     description: "Wholesome veggie patty burger",
+    tags: ["Veg", "Main Course"],
   },
   {
     name: "Peri-Peri Fries",
@@ -351,6 +397,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1576107232684-1279f390859f?w=500&q=85",
     category: "fastfoods", veg: true,
     description: "Spicy peri-peri seasoned fries",
+    tags: ["Veg", "Starter"],
   },
   {
     name: "Hotdog",
@@ -358,6 +405,7 @@ export const menuItems: MenuItem[] = [
     img: "https://delishglobe.com/wp-content/uploads/2025/06/Hot-Dog-Grilled-Sausage-in-a-Bun.png",
     category: "fastfoods",
     description: "Grilled sausage hotdog with mustard",
+    tags: ["Non-Veg", "Main Course"],
   },
   {
     name: "Pasta Arrabiata",
@@ -365,6 +413,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?w=500&q=85",
     category: "fastfoods", veg: true,
     description: "Spicy tomato pasta with fresh herbs",
+    tags: ["Veg", "Main Course"],
   },
   {
     name: "Chicken Wrap",
@@ -372,6 +421,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=500&q=85",
     category: "fastfoods",
     description: "Grilled chicken wrap with garlic mayo",
+    tags: ["Non-Veg", "Main Course"],
   },
   {
     name: "Loaded Nachos",
@@ -379,6 +429,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1582169296194-e4d644c48063?w=500&q=85",
     category: "fastfoods", veg: true,
     description: "Nachos loaded with cheese and jalapeños",
+    tags: ["Veg", "Starter"],
   },
 
   // ───── Soft Drinks ─────
@@ -388,6 +439,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=500&q=85",
     category: "softdrinks", veg: true,
     description: "Classic chilled cola",
+    tags: ["Beverage"],
   },
   {
     name: "Orange Juice",
@@ -395,6 +447,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=500&q=85",
     category: "softdrinks", veg: true,
     description: "Freshly squeezed orange juice",
+    tags: ["Beverage"],
   },
   {
     name: "Lemonade",
@@ -402,6 +455,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=500&q=85",
     category: "softdrinks", veg: true,
     description: "Refreshing homemade lemonade",
+    tags: ["Beverage"],
   },
   {
     name: "Vanilla Milkshake",
@@ -409,6 +463,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500&q=85",
     category: "softdrinks", veg: true,
     description: "Thick & creamy vanilla milkshake",
+    tags: ["Beverage"],
   },
   {
     name: "Pepsi",
@@ -416,20 +471,23 @@ export const menuItems: MenuItem[] = [
     img: "https://wallpaperaccess.com/full/1277493.jpg",
     category: "softdrinks", veg: true,
     description: "Ice-cold Pepsi cola",
+    tags: ["Beverage"],
   },
   {
     name: "Mango Lassi",
     price: 110, rating: 4.6,
-    img: "https://chaosandwine.com/wp-content/uploads/2024/08/mango-lassi-3-683x1024.webp",
+    img: "https://pipingpotcurry.com/wp-content/uploads/2021/05/Mango-Lassi-Piping-Pot-Curry-5-720x720.jpg",
     category: "softdrinks", veg: true,
     description: "Creamy mango and yogurt lassi",
+    tags: ["Beverage"],
   },
   {
     name: "Watermelon Juice",
     price: 80, rating: 4.4,
-    img: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500&q=85",
+    img: "https://pipingpotcurry.com/wp-content/uploads/2022/07/Watermelon-Juice-Piping-Pot-Curry-featured.jpg",
     category: "softdrinks", veg: true,
     description: "Fresh chilled watermelon juice",
+    tags: ["Beverage"],
   },
   {
     name: "Mint Limeade",
@@ -437,13 +495,15 @@ export const menuItems: MenuItem[] = [
     img: "https://immigrantstable.com/wp-content/uploads/2023/07/Lemon-Mint-Mocktail-Limonana-6.jpg",
     category: "softdrinks", veg: true,
     description: "Cooling mint and lime cooler",
+    tags: ["Beverage"],
   },
   {
     name: "Apple Juice",
     price: 70, rating: 4.0,
-    img: "https://thumbs.dreamstime.com/b/cold-apple-juice-drink-clear-glass-grape-350909775.jpg",
+    img: "https://www.indianhealthyrecipes.com/wp-content/uploads/2021/06/apple-juice-recipe.jpg",
     category: "softdrinks", veg: true,
     description: "Chilled fresh apple juice",
+    tags: ["Beverage"],
   },
   {
     name: "Rose Sherbat",
@@ -451,6 +511,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=500&q=85",
     category: "softdrinks", veg: true,
     description: "Sweet rose-flavoured chilled drink",
+    tags: ["Beverage"],
   },
 
   // ───── Coffee & Tea ─────
@@ -460,6 +521,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1511920170033-f8396924c348?w=500&q=85",
     category: "coffee", veg: true,
     description: "Strong Italian-style espresso shot",
+    tags: ["Beverage"],
   },
   {
     name: "Cappuccino",
@@ -467,6 +529,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=85",
     category: "coffee", veg: true,
     description: "Espresso with steamed milk foam",
+    tags: ["Beverage"],
   },
   {
     name: "Café Latte",
@@ -474,6 +537,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.pexels.com/photos/34902478/pexels-photo-34902478/free-photo-of-barista-creating-latte-art-in-coffee-cup.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500",
     category: "coffee", veg: true,
     description: "Smooth espresso with velvety milk",
+    tags: ["Beverage"],
   },
   {
     name: "Masala Tea",
@@ -481,6 +545,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=500&q=85",
     category: "coffee", veg: true,
     description: "Aromatic Indian spiced chai",
+    tags: ["Beverage"],
   },
   {
     name: "Green Tea",
@@ -488,6 +553,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500&q=85",
     category: "coffee", veg: true,
     description: "Light and healthy green tea",
+    tags: ["Beverage"],
   },
   {
     name: "Cold Brew",
@@ -495,6 +561,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=85",
     category: "coffee", veg: true,
     description: "Slow-steeped cold brew coffee",
+    tags: ["Beverage"],
   },
   {
     name: "Mocha",
@@ -502,6 +569,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?w=500&q=85",
     category: "coffee", veg: true,
     description: "Espresso with rich chocolate and milk",
+    tags: ["Beverage"],
   },
   {
     name: "Iced Coffee",
@@ -509,6 +577,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=500&q=85",
     category: "coffee", veg: true,
     description: "Chilled black coffee over ice",
+    tags: ["Beverage"],
   },
   {
     name: "Chamomile Tea",
@@ -516,6 +585,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=500&q=85",
     category: "coffee", veg: true,
     description: "Soothing chamomile flower tea",
+    tags: ["Beverage"],
   },
   {
     name: "Filter Coffee",
@@ -523,6 +593,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=85",
     category: "coffee", veg: true,
     description: "Traditional South Indian filter coffee",
+    tags: ["Beverage"],
   },
 
   // ───── Desserts ─────
@@ -532,6 +603,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500&q=85",
     category: "desserts", veg: true,
     description: "Creamy scoops of your favourite flavour",
+    tags: ["Veg", "Dessert"],
   },
   {
     name: "Gulab Jamun",
@@ -539,6 +611,7 @@ export const menuItems: MenuItem[] = [
     img: "https://media.istockphoto.com/id/1195386909/photo/gulab-jamun-indian-dessert-or-sweet-dish-in-bowl-with-spoon.jpg?s=612x612&w=0&k=20&c=K2K_-m1sjHnecIIyLlNI4gxZXU8F3A5eGIbmZnyLiic=",
     category: "desserts", veg: true,
     description: "Soft milk dumplings in rose syrup",
+    tags: ["Veg", "Dessert"],
   },
   {
     name: "Cheesecake",
@@ -546,6 +619,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=500&q=85",
     category: "desserts", veg: true,
     description: "New York style cheesecake with berry coulis",
+    tags: ["Veg", "Dessert"],
   },
   {
     name: "Brownie Sundae",
@@ -553,6 +627,7 @@ export const menuItems: MenuItem[] = [
     img: "https://icecreamfromscratch.com/wp-content/uploads/2022/07/Brownie-Sundae-4.2-683x1024.jpg",
     category: "desserts", veg: true,
     description: "Warm brownie with a scoop of ice cream",
+    tags: ["Veg", "Dessert"],
   },
   {
     name: "Fruit Salad",
@@ -560,6 +635,7 @@ export const menuItems: MenuItem[] = [
     img: "https://www.hotpankitchen.com/wp-content/uploads/2023/06/fruit-salad-for-a-crowd-4-360x360.jpg",
     category: "desserts", veg: true,
     description: "Fresh seasonal fruits with honey drizzle",
+    tags: ["Veg", "Dessert"],
   },
   {
     name: "Jalebi",
@@ -567,6 +643,7 @@ export const menuItems: MenuItem[] = [
     img: "https://thumbs.dreamstime.com/b/indian-jalebi-sweet-sweet-shop-42807578.jpg",
     category: "desserts", veg: true,
     description: "Crispy spiral sweets soaked in sugar syrup",
+    tags: ["Veg", "Dessert"],
   },
   {
     name: "Kheer",
@@ -574,6 +651,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=500&q=85",
     category: "desserts", veg: true,
     description: "Creamy rice pudding with cardamom",
+    tags: ["Veg", "Dessert"],
   },
   {
     name: "Tiramisu",
@@ -581,6 +659,7 @@ export const menuItems: MenuItem[] = [
     img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=500&q=85",
     category: "desserts", veg: true,
     description: "Classic Italian coffee dessert",
+    tags: ["Veg", "Dessert"],
   },
   {
     name: "Ras Malai",
@@ -588,6 +667,7 @@ export const menuItems: MenuItem[] = [
     img: "https://bakeandsavor.com/wp-content/uploads/2026/02/Rasmalai-Recipe.png",
     category: "desserts", veg: true,
     description: "Soft paneer in creamy saffron sauce",
+    tags: ["Veg", "Dessert"],
   },
   {
     name: "Mango Kulfi",
@@ -595,5 +675,6 @@ export const menuItems: MenuItem[] = [
     img: "https://veenaazmanov.com/wp-content/uploads/2014/07/Mango-Kulfi-Indian-Mango-Ice-Cream-Recipe1.jpg",
     category: "desserts", veg: true,
     description: "Traditional Indian mango ice cream",
+    tags: ["Veg", "Dessert"],
   },
 ];

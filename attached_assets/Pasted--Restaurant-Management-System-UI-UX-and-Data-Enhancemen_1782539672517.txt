@@ -1,0 +1,225 @@
+# Restaurant Management System – UI/UX and Data Enhancement Requirements
+
+I have developed a Restaurant Management System, and I need to improve several aspects of the application. Please make the following updates while maintaining a modern, responsive, and consistent user interface. Ensure that all existing functionality continues to work correctly after these changes.
+
+## 1. Food Images (High Priority)
+
+### Resolve Existing Image Issues
+
+* Fix all broken or missing food images.
+* Remove duplicate images that are currently assigned to multiple menu items.
+* Ensure each menu item has a unique, high-quality image that accurately represents the dish.
+* Images should load correctly without affecting application performance.
+
+### Replace Images for the Following Items
+
+#### Biryani
+
+* Mutton Biryani
+* Hyderabadi Biryani
+* Chicken Biryani
+* Chicken Dum Biryani
+* Prawn Biryani
+* Lamb Biryani
+* Paneer Biryani
+* Mushroom Biryani
+* Kaju Biryani
+* Soya Biryani
+* Corn Biryani
+
+#### Rice
+
+* Jeera Rice
+* Spinach Rice
+* Peas Pulao
+
+#### Beverages
+
+* Mango Lassi
+* Watermelon Juice
+* Apple Juice
+
+Use realistic and visually appealing food images with consistent dimensions and styling throughout the application.
+
+---
+
+## 2. Food Categories & Tags
+
+Update every menu item with appropriate classification tags.
+
+Use categories such as:
+
+* Veg
+* Non-Veg
+* Dessert
+* Beverage
+* Rice
+* Biryani
+* Starter
+* Main Course
+
+Examples:
+
+* Paneer Biryani → Veg, Biryani
+* Mushroom Biryani → Veg, Biryani
+* Chicken Biryani → Non-Veg, Biryani
+* Chicken Dum Biryani → Non-Veg, Biryani
+* Prawn Biryani → Non-Veg, Biryani
+* Lamb Biryani → Non-Veg, Biryani
+* Jeera Rice → Veg, Rice
+* Peas Pulao → Veg, Rice
+* Mango Lassi → Beverage
+* Watermelon Juice → Beverage
+* Apple Juice → Beverage
+
+Ensure these tags are displayed consistently across the application and can be used for filtering/search if supported.
+
+---
+
+## 3. Settings Page
+
+Update the user's default address to:
+
+**Narasaraopeta, Andhra Pradesh, India**
+
+Also:
+
+* Remove the **Edit** option.
+* Remove the **Options** menu.
+* Remove the **Add Address** button/feature.
+* Display only the current saved address.
+
+---
+
+## 4. Saved Payment Methods
+
+Currently, payment methods appear to be static or unrelated to the logged-in user.
+
+Update the functionality so that:
+
+* Saved payment methods are user-specific.
+* Each authenticated user can only view their own payment methods.
+* Payment methods are securely stored and retrieved from the database.
+* If no payment method exists, display an appropriate empty state.
+* Support common payment methods such as:
+
+  * Credit Card
+  * Debit Card
+  * UPI
+  * Net Banking
+  * Wallets
+
+---
+
+## 5. Privacy & Security Section
+
+Redesign and improve the Privacy & Security page.
+
+Include features such as:
+
+* Change Password
+* Update Email
+* Update Mobile Number
+* Two-Factor Authentication (placeholder if backend not implemented)
+* Login Activity
+* Device Management
+* Privacy Preferences
+* Account Security Tips
+* Delete Account option (with confirmation dialog)
+
+Maintain a clean, professional, and modern UI.
+
+---
+
+## 6. Reservations
+
+The Reservations section should no longer display dummy or hardcoded data.
+
+Instead:
+
+* Display only reservations created by the currently logged-in user.
+* Show:
+
+  * Restaurant Name
+  * Reservation Date
+  * Reservation Time
+  * Number of Guests
+  * Reservation Status
+
+    * Confirmed
+    * Pending
+    * Cancelled
+* If no reservations exist, display a friendly empty-state message.
+
+---
+
+## 7. My Orders
+
+Replace all placeholder data with real user order history.
+
+Each order should display:
+
+* Order ID
+* Ordered Items
+* Item Quantity
+* Total Amount
+* Order Date & Time
+* Payment Method
+* Delivery Address
+* Order Status
+
+  * Preparing
+  * Out for Delivery
+  * Delivered
+  * Cancelled
+
+Additional improvements:
+
+* Sort orders by most recent first.
+* Allow viewing complete order details.
+* Display order history only for the logged-in user.
+* Show a meaningful empty state if no orders have been placed.
+
+---
+
+## 8. Data Integrity
+
+Ensure that:
+
+* Images correspond to the correct menu item.
+* Tags match the actual dish.
+* User-specific information (orders, reservations, payment methods) is fetched dynamically from the authenticated user's data.
+* No duplicate records are displayed.
+* All placeholder/demo data is removed wherever real data is available.
+
+---
+
+## 9. UI/UX Improvements
+
+Maintain a consistent design throughout the application.
+
+Ensure:
+
+* Responsive layout
+* Uniform image sizes
+* Proper spacing and alignment
+* Modern cards and typography
+* Smooth image loading
+* Appropriate icons
+* Consistent color scheme
+* Graceful handling of missing or empty data
+
+---
+
+## Expected Outcome
+
+After implementing these updates:
+
+* Every food item should display the correct unique image.
+* Food tags should accurately classify menu items.
+* The Settings page should be simplified with the Narasaraopeta address.
+* Payment methods should be user-specific.
+* Privacy & Security should contain meaningful account management options.
+* Reservations and My Orders should display only authenticated user data from the database.
+* All duplicate, broken, placeholder, and irrelevant content should be removed.
+* The application should present a polished, production-ready user experience.
