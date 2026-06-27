@@ -1,0 +1,31 @@
+kind = "slides"
+previewPath = "/culinary-delights-deck/"
+title = "Culinary Delights Deck"
+version = "1.0.0"
+id = "artifacts/culinary-delights-deck"
+router = "path"
+
+[[integratedSkills]]
+name = "slides"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/culinary-delights-deck/" ]
+localPort = 20188
+
+[services.development]
+run = "pnpm --filter @workspace/culinary-delights-deck run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/culinary-delights-deck", "run", "build" ]
+publicDir = "artifacts/culinary-delights-deck/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20188"
+BASE_PATH = "/culinary-delights-deck/"
