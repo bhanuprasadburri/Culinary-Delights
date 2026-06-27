@@ -11,9 +11,9 @@ const features = [
 ];
 
 const specials = [
-  { name: "Mutton Biryani", price: 360, img: "https://www.fremontbiryani.com/images/R0NMv9NSMKqyb1R9t9H0pMb61e6wvxh1Ca9U7IJu.jpg", badge: "Chef's Pick", tag: "🔥 Most Ordered" },
-  { name: "Paneer Tikka", price: 220, img: "https://suhana.com/cdn/shop/articles/paneer-tikka-2-1.png?v=1709544706", badge: "Bestseller", tag: "🌿 Veg Special" },
-  { name: "Hyderabadi Biryani", price: 350, img: "https://zaikabites.com/wp-content/uploads/2025/07/unnamed-58-e1753324997126.png", badge: "Popular", tag: "⭐ Award Winning" },
+  { name: "Mutton Biryani", price: 360, img: "https://eastindianrecipes.net/wp-content/uploads/2020/12/Mutton-Biryani-recipe-Dum-1-683x1024.jpg", badge: "Chef's Pick", tag: "🔥 Most Ordered" },
+  { name: "Paneer Tikka", price: 220, img: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=700&q=85", badge: "Bestseller", tag: "🌿 Veg Special" },
+  { name: "Chicken Dum Biryani", price: 300, img: "https://www.indianhealthyrecipes.com/wp-content/uploads/2012/10/chicken-dum-biryani-recipe-14.jpg", badge: "Popular", tag: "⭐ Award Winning" },
 ];
 
 const categories = [
@@ -171,10 +171,10 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
           <div className="grid grid-cols-2 gap-3">
             {[
-              "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=90",
-              "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700&q=90",
-              "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=700&q=90",
-              "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700&q=90",
+              "https://www.indianhealthyrecipes.com/wp-content/uploads/2022/02/chicken-biryani-recipe.jpg",
+              "https://pipingpotcurry.com/wp-content/uploads/2022/10/Tandoori-Mushroom-Tikka-Air-Fryer-indian-recipe-Piping-Pot-Curry-720x720.jpg",
+              "https://eastindianrecipes.net/wp-content/uploads/2020/12/Mutton-Biryani-recipe-Dum-1-683x1024.jpg",
+              "https://www.vegrecipesofindia.com/wp-content/uploads/2015/03/paneer-biryani-recipe28.jpg",
             ].map((src, i) => (
               <img key={i} src={src} alt="food" className={`w-full h-36 object-cover rounded-2xl shadow-md ${i % 2 === 1 ? "mt-5" : ""}`} />
             ))}

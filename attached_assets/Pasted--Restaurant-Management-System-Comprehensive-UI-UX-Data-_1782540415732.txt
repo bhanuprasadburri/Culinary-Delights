@@ -1,0 +1,256 @@
+# Restaurant Management System – Comprehensive UI/UX & Data Consistency Update
+
+## Objective
+
+Update the existing Restaurant Management System by fixing image-related issues, improving data consistency, and enhancing the user experience. **Do not modify the existing UI design, layout, navigation, color scheme, functionality, or application flow unless explicitly mentioned below.** Only implement the requested changes while preserving the current architecture.
+
+---
+
+# 1. Food Image Corrections
+
+## Resolve Existing Issues
+
+* Fix all broken or missing food images.
+* Remove duplicate images currently assigned to multiple food items.
+* Ensure every menu item has its own unique, high-quality image.
+* Maintain consistent image dimensions and aspect ratio across the application.
+* Optimize images for fast loading without compromising quality.
+* Verify that all image paths are correctly mapped and displayed throughout the application.
+
+## Replace Images for the Following Food Items
+
+### Biryani
+
+* Mutton Biryani
+* Hyderabadi Biryani
+* Paneer Biryani
+* Mushroom Biryani
+* Kaju Biryani
+* Soya Biryani
+* Corn Biryani
+* Chicken Biryani
+* Prawn Biryani
+* Lamb Biryani
+* Chicken Dum Biryani
+
+### Rice
+
+* Jeera Rice
+* Spinach Rice
+* Peas Pulao
+
+### Beverages
+
+* Mango Lassi
+* Watermelon Juice
+* Apple Juice
+
+Each item must display:
+
+* A unique image
+* Correct food representation
+* No duplicated assets
+* No placeholder images
+
+---
+
+# 2. Homepage Food Images
+
+Update all featured food images displayed on the Home page.
+
+Requirements:
+
+* Use attractive, high-resolution food photography.
+* Ensure each featured dish has a unique image.
+* Remove duplicate images.
+* Maintain the existing homepage layout.
+* Do not alter any homepage functionality.
+
+---
+
+# 3. Food Category Tags
+
+Update menu item classifications using appropriate tags.
+
+Apply accurate tags such as:
+
+* 🟢 Veg
+* 🔴 Non-Veg
+* 🍨 Dessert
+* 🥤 Beverage
+
+Every menu item should display the correct category.
+
+Examples:
+
+* Paneer Biryani → Veg
+* Mushroom Biryani → Veg
+* Chicken Biryani → Non-Veg
+* Mutton Biryani → Non-Veg
+* Mango Lassi → Beverage
+* Apple Juice → Beverage
+
+Ensure no food item has incorrect or missing tags.
+
+---
+
+# 4. Settings Page Updates
+
+Update the user settings section as follows:
+
+### Address
+
+Replace the existing address with:
+
+**Narasaraopeta, Andhra Pradesh, India**
+
+### Remove Unnecessary Options
+
+Remove the following UI elements:
+
+* Edit Address
+* Address Options Menu
+* Add Address button
+
+The address should appear as a fixed profile address without editing functionality.
+
+---
+
+# 5. Saved Payment Methods
+
+Replace the current dummy payment methods with realistic user-specific payment methods.
+
+Examples include:
+
+* Visa Debit Card (**** 4582)
+* MasterCard Credit Card (**** 9134)
+* UPI ID
+* Google Pay
+* PhonePe
+* Paytm Wallet
+
+Requirements:
+
+* Payment methods should appear as user-owned.
+* Display masked card numbers.
+* Show appropriate payment icons.
+* Maintain secure formatting.
+* Do not expose sensitive payment information.
+
+---
+
+# 6. Privacy & Security Section
+
+Revamp the Privacy & Security page with meaningful user account settings.
+
+Include options such as:
+
+* Change Password
+* Two-Factor Authentication (2FA)
+* Login Activity
+* Active Devices
+* Biometric Authentication
+* Privacy Preferences
+* Notification Permissions
+* Data & Account Management
+* Delete Account
+* Logout from All Devices
+
+Remove placeholder or irrelevant content.
+
+---
+
+# 7. Reservations
+
+The Reservations section must display only reservations created by the logged-in user.
+
+Requirements:
+
+* Show upcoming reservations.
+* Show completed reservations.
+* Show cancelled reservations.
+* Display:
+
+  * Restaurant Name
+  * Reservation Date
+  * Time
+  * Number of Guests
+  * Reservation Status
+
+If no reservations exist, display a professional empty-state message such as:
+
+> "You haven't made any reservations yet."
+
+Do not display hardcoded or unrelated reservation data.
+
+---
+
+# 8. My Orders
+
+The "My Orders" section should dynamically display only the orders placed by the logged-in user.
+
+Each order should include:
+
+* Order ID
+* Ordered Items
+* Quantity
+* Total Price
+* Payment Method
+* Delivery Address
+* Order Status
+* Date & Time
+
+Support common statuses:
+
+* Preparing
+* Confirmed
+* Out for Delivery
+* Delivered
+* Cancelled
+
+If no orders exist, display:
+
+> "You haven't placed any orders yet."
+
+Remove all placeholder or sample order data.
+
+---
+
+# 9. Data Consistency
+
+Ensure that:
+
+* Orders, reservations, payment methods, addresses, and user profile information are linked to the authenticated user.
+* No hardcoded sample data remains.
+* All displayed information reflects actual user-specific records.
+
+---
+
+# 10. Constraints
+
+**Important:**
+
+* Do NOT redesign the application.
+* Do NOT modify the UI layout.
+* Do NOT change fonts, colors, animations, spacing, or navigation.
+* Do NOT alter business logic unrelated to these requests.
+* Preserve the existing application architecture.
+* Implement only the updates specified above.
+
+---
+
+# Expected Outcome
+
+The Restaurant Management System should have:
+
+* Fully functional and unique food images
+* Updated homepage food visuals
+* Accurate Veg/Non-Veg/Dessert/Beverage tags
+* Settings updated with Narasaraopeta address
+* Removed unnecessary address editing controls
+* Realistic user-specific payment methods
+* A complete and meaningful Privacy & Security section
+* User-specific Reservations and My Orders data
+* No duplicate images
+* No placeholder or hardcoded content
+* Improved overall consistency while maintaining the current design and functionality.

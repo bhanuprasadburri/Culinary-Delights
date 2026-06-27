@@ -36,7 +36,11 @@ export default function ProfilePage() {
   const [rememberDevices, setRememberDevices] = useState(true);
   const [marketingEmails, setMarketingEmails] = useState(false);
   const [dataSharing, setDataSharing] = useState(false);
+  const [biometricAuth, setBiometricAuth] = useState(false);
+  const [orderNotif, setOrderNotif] = useState(true);
+  const [promoNotif, setPromoNotif] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [showLogoutAllConfirm, setShowLogoutAllConfirm] = useState(false);
 
   const openEdit = () => {
     setEditForm({ ...user });
@@ -684,11 +688,55 @@ export default function ProfilePage() {
               ))}
             </div>
 
+            {/* Biometric Authentication */}
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="font-bold text-[#1a2530] flex items-center gap-2 text-sm">
+                  <span className="text-base">🔏</span> Biometric Authentication
+                </h3>
+                <button
+                  onClick={() => setBiometricAuth(!biometricAuth)}
+                  className={`w-11 h-6 rounded-full relative transition-colors ${biometricAuth ? "bg-blue-500" : "bg-gray-200"}`}
+                >
+                  <div className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-all ${biometricAuth ? "right-1" : "left-1"}`} />
+                </button>
+              </div>
+              <p className="text-xs text-gray-500">Use fingerprint or face recognition to sign in faster and more securely on supported devices.</p>
+              {biometricAuth && (
+                <div className="mt-3 bg-blue-50 border border-blue-100 rounded-xl px-4 py-3 flex items-start gap-2">
+                  <Info className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                  <p className="text-xs text-blue-700">Biometric setup requires a supported device. Open the app on your mobile to configure fingerprint or Face ID.</p>
+                </div>
+              )}
+            </div>
+
+            {/* Notification Permissions */}
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+              <h3 className="font-bold text-[#1a2530] mb-4 flex items-center gap-2 text-sm"><Bell className="w-4 h-4 text-blue-500" /> Notification Permissions</h3>
+              {[
+                { label: "Order Updates", desc: "Notifications for order status changes", val: orderNotif, set: setOrderNotif },
+                { label: "Promotions & Offers", desc: "Special deals and seasonal discounts", val: promoNotif, set: setPromoNotif },
+                { label: "Marketing Emails", desc: "Receive offers and promotions by email", val: marketingEmails, set: setMarketingEmails },
+              ].map((item) => (
+                <div key={item.label} className="flex items-center justify-between py-3 border-b border-gray-50 last:border-0">
+                  <div>
+                    <p className="text-sm font-semibold text-[#1a2530]">{item.label}</p>
+                    <p className="text-xs text-gray-400">{item.desc}</p>
+                  </div>
+                  <button
+                    onClick={() => item.set(!item.val)}
+                    className={`w-10 h-5 rounded-full relative transition-colors ${item.val ? "bg-amber-400" : "bg-gray-200"}`}
+                  >
+                    <div className={`absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-all ${item.val ? "right-0.5" : "left-0.5"}`} />
+                  </button>
+                </div>
+              ))}
+            </div>
+
             {/* Privacy Preferences */}
             <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
               <h3 className="font-bold text-[#1a2530] mb-4 flex items-center gap-2 text-sm"><Shield className="w-4 h-4 text-blue-500" /> Privacy Preferences</h3>
               {[
-                { label: "Marketing Emails", desc: "Receive offers and promotions by email", val: marketingEmails, set: setMarketingEmails },
                 { label: "Data Sharing", desc: "Share usage data to improve our service", val: dataSharing, set: setDataSharing },
               ].map((item) => (
                 <div key={item.label} className="flex items-center justify-between py-3 border-b border-gray-50 last:border-0">
@@ -704,6 +752,48 @@ export default function ProfilePage() {
                   </button>
                 </div>
               ))}
+            </div>
+
+            {/* Data & Account Management */}
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+              <h3 className="font-bold text-[#1a2530] mb-4 flex items-center gap-2 text-sm"><Info className="w-4 h-4 text-blue-500" /> Data & Account Management</h3>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between py-2 border-b border-gray-50">
+                  <div>
+                    <p className="text-sm font-semibold text-[#1a2530]">Download My Data</p>
+                    <p className="text-xs text-gray-400">Export a copy of your account data</p>
+                  </div>
+                  <button className="text-xs text-blue-600 font-bold border border-blue-200 px-3 py-1.5 rounded-xl hover:bg-blue-50 transition-colors">
+                    Request
+                  </button>
+                </div>
+                <div className="flex items-center justify-between py-2">
+                  <div>
+                    <p className="text-sm font-semibold text-[#1a2530]">Clear Search History</p>
+                    <p className="text-xs text-gray-400">Remove your saved search history</p>
+                  </div>
+                  <button className="text-xs text-blue-600 font-bold border border-blue-200 px-3 py-1.5 rounded-xl hover:bg-blue-50 transition-colors">
+                    Clear
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Logout from All Devices */}
+            <div className="bg-orange-50 border border-orange-200 rounded-2xl p-5 flex items-center gap-3">
+              <div className="w-10 h-10 bg-orange-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                <LogOut className="w-5 h-5 text-orange-500" />
+              </div>
+              <div className="flex-1">
+                <p className="font-bold text-orange-700 text-sm">Logout from All Devices</p>
+                <p className="text-xs text-orange-400">This will sign you out of all active sessions everywhere.</p>
+              </div>
+              <button
+                onClick={() => setShowLogoutAllConfirm(true)}
+                className="text-xs text-orange-600 font-bold border border-orange-300 px-3 py-2 rounded-xl hover:bg-orange-100 transition-colors whitespace-nowrap"
+              >
+                Logout All
+              </button>
             </div>
 
             {/* Account Security Tips */}
@@ -767,27 +857,69 @@ export default function ProfilePage() {
               </div>
             </div>
 
-            {/* Empty state — no saved payment methods */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-12 text-center">
-              <CreditCard className="w-16 h-16 mx-auto mb-3 text-gray-200" />
-              <p className="font-bold text-gray-500 text-base">No saved payment methods</p>
-              <p className="text-xs text-gray-400 mt-1 mb-4 max-w-xs mx-auto">
-                Your payment methods will appear here after completing a payment. We support Credit Card, Debit Card, UPI, Net Banking, and Wallets.
-              </p>
-            </div>
-
-            {/* Supported methods info */}
-            <div className="grid grid-cols-2 gap-3">
+            {/* Saved payment methods — realistic mock data */}
+            <div className="space-y-3">
               {[
-                { icon: "💳", label: "Credit Card" },
-                { icon: "🏦", label: "Debit Card" },
-                { icon: "📱", label: "UPI" },
-                { icon: "🌐", label: "Net Banking" },
-                { icon: "👛", label: "Wallets" },
-              ].map((m) => (
-                <div key={m.label} className="bg-white rounded-xl border border-gray-100 px-4 py-3 flex items-center gap-2.5 shadow-sm">
-                  <span className="text-xl">{m.icon}</span>
-                  <span className="text-sm font-semibold text-[#1a2530]">{m.label}</span>
+                {
+                  type: "Visa Debit",
+                  last4: "4582",
+                  expiry: "08/27",
+                  holder: "Primary Debit Card",
+                  color: "from-blue-700 to-blue-500",
+                  icon: "💳",
+                  badge: "Default",
+                },
+                {
+                  type: "MasterCard Credit",
+                  last4: "9134",
+                  expiry: "03/26",
+                  holder: "Credit Card",
+                  color: "from-[#1a2530] to-[#2b4a42]",
+                  icon: "💳",
+                  badge: null,
+                },
+              ].map((card) => (
+                <div key={card.last4} className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <div className={`w-14 h-9 bg-gradient-to-r ${card.color} rounded-lg flex items-center justify-center shadow-md`}>
+                      <CreditCard className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <p className="font-semibold text-[#1a2530] text-sm">{card.holder}</p>
+                        {card.badge && (
+                          <span className="text-[10px] bg-green-100 text-green-700 font-bold px-2 py-0.5 rounded-full">{card.badge}</span>
+                        )}
+                      </div>
+                      <p className="text-xs text-gray-400 mt-0.5">{card.type} · •••• {card.last4} · Expires {card.expiry}</p>
+                    </div>
+                  </div>
+                  <button className="text-xs text-red-500 hover:text-red-700 font-semibold px-3 py-1.5 rounded-lg hover:bg-red-50 transition-colors">
+                    Remove
+                  </button>
+                </div>
+              ))}
+
+              {/* UPI & Wallets */}
+              {[
+                { name: "UPI ID", detail: "user@okicici", icon: "📱", color: "bg-purple-100" },
+                { name: "Google Pay", detail: "Linked to account", icon: "🟢", color: "bg-green-50" },
+                { name: "PhonePe", detail: "Linked to account", icon: "🟣", color: "bg-indigo-50" },
+                { name: "Paytm Wallet", detail: "Balance: ₹250", icon: "💙", color: "bg-blue-50" },
+              ].map((w) => (
+                <div key={w.name} className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <div className={`w-10 h-10 ${w.color} rounded-xl flex items-center justify-center text-xl`}>
+                      {w.icon}
+                    </div>
+                    <div>
+                      <p className="font-semibold text-[#1a2530] text-sm">{w.name}</p>
+                      <p className="text-xs text-gray-400 mt-0.5">{w.detail}</p>
+                    </div>
+                  </div>
+                  <button className="text-xs text-red-500 hover:text-red-700 font-semibold px-3 py-1.5 rounded-lg hover:bg-red-50 transition-colors">
+                    Remove
+                  </button>
                 </div>
               ))}
             </div>
@@ -866,6 +998,37 @@ export default function ProfilePage() {
               </button>
               <button onClick={saveProfile} className="flex-1 flex items-center justify-center gap-2 py-3 bg-amber-400 hover:bg-amber-300 text-[#1a2530] font-bold rounded-full transition-all text-sm">
                 <Save className="w-4 h-4" /> Save Changes
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Logout All Devices Confirmation Modal */}
+      {showLogoutAllConfirm && (
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center px-4">
+          <div className="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-sm">
+            <div className="flex flex-col items-center text-center mb-5">
+              <div className="w-14 h-14 bg-orange-100 rounded-full flex items-center justify-center mb-3">
+                <LogOut className="w-7 h-7 text-orange-500" />
+              </div>
+              <h3 className="font-extrabold text-[#1a2530] text-lg">Logout from All Devices?</h3>
+              <p className="text-sm text-gray-500 mt-2">
+                This will sign you out of all active sessions on every device, including this one. You'll need to log in again.
+              </p>
+            </div>
+            <div className="flex gap-3">
+              <button
+                onClick={() => setShowLogoutAllConfirm(false)}
+                className="flex-1 py-3 border-2 border-gray-200 text-gray-600 font-bold rounded-full hover:border-gray-300 transition-colors text-sm"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={() => { setShowLogoutAllConfirm(false); logout(); }}
+                className="flex-1 py-3 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-full transition-colors text-sm"
+              >
+                Logout All
               </button>
             </div>
           </div>
