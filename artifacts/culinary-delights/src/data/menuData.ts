@@ -26,7 +26,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Paneer Tikka",
     price: 220, rating: 4.5,
-    img: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=500&q=85",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Paneer_tikka.jpg",
     category: "vegstarters", veg: true,
     description: "Grilled cottage cheese marinated in spiced yogurt",
     tags: ["Veg", "Starter"],
@@ -90,7 +90,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Veg Nachos",
     price: 190, rating: 4.2,
-    img: "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?w=500&q=85",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Nachos.jpg",
     category: "vegstarters", veg: true,
     description: "Crispy nachos loaded with salsa and cheese",
     tags: ["Veg", "Starter"],
@@ -98,7 +98,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Dahi Puri",
     price: 100, rating: 4.5,
-    img: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=500&q=85",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Dahi_puri.jpg",
     category: "vegstarters", veg: true,
     description: "Crispy puris filled with yogurt and chutneys",
     tags: ["Veg", "Starter"],
@@ -116,7 +116,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Chicken Lollipop",
     price: 290, rating: 4.5,
-    img: "https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=500&q=85",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_lollipop.jpg",
     category: "nonvegstarters",
     description: "Crispy marinated chicken wings",
     tags: ["Non-Veg", "Starter"],
@@ -124,7 +124,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Chicken 65",
     price: 260, rating: 4.6,
-    img: "https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?w=500&q=85",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_65.jpg",
     category: "nonvegstarters",
     description: "Spicy deep-fried chicken with curry leaves",
     tags: ["Non-Veg", "Starter"],
@@ -156,7 +156,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Tandoori Chicken",
     price: 350, rating: 4.8,
-    img: "https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=500&q=85",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Tandoori_chicken.jpg",
     category: "nonvegstarters",
     description: "Classic tandoori half chicken, smoky and tender",
     tags: ["Non-Veg", "Starter"],
@@ -180,7 +180,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Egg Devil",
     price: 150, rating: 4.2,
-    img: "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=500&q=85",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Dimer_devil.jpg",
     category: "nonvegstarters",
     description: "Crispy fried eggs with spiced filling",
     tags: ["Non-Veg", "Starter"],
@@ -354,7 +354,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Margherita Pizza",
     price: 300, rating: 4.5,
-    img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&q=85",
+    img: "https://images.pexels.com/photos/905847/pexels-photo-905847.jpeg?auto=compress&cs=tinysrgb&w=500",
     category: "fastfoods", veg: true,
     description: "Wood-fired pizza with fresh mozzarella",
     tags: ["Veg", "Main Course"],
@@ -362,7 +362,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Chicken Burger",
     price: 180, rating: 4.4,
-    img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=85",
+    img: "https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=500",
     category: "fastfoods",
     description: "Crispy chicken patty with fresh veggies",
     tags: ["Non-Veg", "Main Course"],
@@ -370,7 +370,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "French Fries",
     price: 120, rating: 4.3,
-    img: "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=500&q=85",
+    img: "https://images.pexels.com/photos/1893556/pexels-photo-1893556.jpeg?auto=compress&cs=tinysrgb&w=500",
     category: "fastfoods", veg: true,
     description: "Golden crispy fries with seasoning",
     tags: ["Veg", "Starter"],
@@ -378,7 +378,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Club Sandwich",
     price: 180, rating: 4.1,
-    img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500&q=85",
+    img: "https://images.pexels.com/photos/1600727/pexels-photo-1600727.jpeg?auto=compress&cs=tinysrgb&w=500",
     category: "fastfoods", veg: true,
     description: "Triple-decker club sandwich",
     tags: ["Veg", "Main Course"],
@@ -394,7 +394,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Peri-Peri Fries",
     price: 140, rating: 4.4,
-    img: "https://images.unsplash.com/photo-1576107232684-1279f390859f?w=500&q=85",
+    img: "https://images.pexels.com/photos/4109072/pexels-photo-4109072.jpeg?auto=compress&cs=tinysrgb&w=500",
     category: "fastfoods", veg: true,
     description: "Spicy peri-peri seasoned fries",
     tags: ["Veg", "Starter"],
@@ -410,7 +410,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Pasta Arrabiata",
     price: 220, rating: 4.3,
-    img: "https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?w=500&q=85",
+    img: "https://images.pexels.com/photos/1438672/pexels-photo-1438672.jpeg?auto=compress&cs=tinysrgb&w=500",
     category: "fastfoods", veg: true,
     description: "Spicy tomato pasta with fresh herbs",
     tags: ["Veg", "Main Course"],
@@ -418,7 +418,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Chicken Wrap",
     price: 200, rating: 4.4,
-    img: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=500&q=85",
+    img: "https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg?auto=compress&cs=tinysrgb&w=500",
     category: "fastfoods",
     description: "Grilled chicken wrap with garlic mayo",
     tags: ["Non-Veg", "Main Course"],
@@ -426,7 +426,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Loaded Nachos",
     price: 250, rating: 4.5,
-    img: "https://images.unsplash.com/photo-1582169296194-e4d644c48063?w=500&q=85",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Nachos_Supreme.jpg",
     category: "fastfoods", veg: true,
     description: "Nachos loaded with cheese and jalapeños",
     tags: ["Veg", "Starter"],
@@ -436,7 +436,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Coca Cola",
     price: 40, rating: 4.2,
-    img: "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=500&q=85",
+    img: "https://images.pexels.com/photos/50593/coca-cola-cold-drink-soft-drink-coke-50593.jpeg?auto=compress&cs=tinysrgb&w=500",
     category: "softdrinks", veg: true,
     description: "Classic chilled cola",
     tags: ["Beverage"],
@@ -444,7 +444,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Orange Juice",
     price: 60, rating: 4.0,
-    img: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=500&q=85",
+    img: "https://images.pexels.com/photos/96974/pexels-photo-96974.jpeg?auto=compress&cs=tinysrgb&w=500",
     category: "softdrinks", veg: true,
     description: "Freshly squeezed orange juice",
     tags: ["Beverage"],
@@ -452,7 +452,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Lemonade",
     price: 90, rating: 4.3,
-    img: "https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=500&q=85",
+    img: "https://images.pexels.com/photos/2109099/pexels-photo-2109099.jpeg?auto=compress&cs=tinysrgb&w=500",
     category: "softdrinks", veg: true,
     description: "Refreshing homemade lemonade",
     tags: ["Beverage"],
@@ -460,7 +460,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Vanilla Milkshake",
     price: 120, rating: 4.1,
-    img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500&q=85",
+    img: "https://images.pexels.com/photos/3727250/pexels-photo-3727250.jpeg?auto=compress&cs=tinysrgb&w=500",
     category: "softdrinks", veg: true,
     description: "Thick & creamy vanilla milkshake",
     tags: ["Beverage"],
@@ -508,7 +508,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Rose Sherbat",
     price: 60, rating: 4.3,
-    img: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=500&q=85",
+    img: "https://images.pexels.com/photos/5946640/pexels-photo-5946640.jpeg?auto=compress&cs=tinysrgb&w=500",
     category: "softdrinks", veg: true,
     description: "Sweet rose-flavoured chilled drink",
     tags: ["Beverage"],
@@ -518,7 +518,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Espresso",
     price: 120, rating: 4.4,
-    img: "https://images.unsplash.com/photo-1511920170033-f8396924c348?w=500&q=85",
+    img: "https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=500",
     category: "coffee", veg: true,
     description: "Strong Italian-style espresso shot",
     tags: ["Beverage"],
@@ -526,7 +526,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Cappuccino",
     price: 150, rating: 4.5,
-    img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=85",
+    img: "https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=500",
     category: "coffee", veg: true,
     description: "Espresso with steamed milk foam",
     tags: ["Beverage"],
@@ -542,7 +542,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Masala Tea",
     price: 80, rating: 4.3,
-    img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=500&q=85",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Masala_chai.jpg",
     category: "coffee", veg: true,
     description: "Aromatic Indian spiced chai",
     tags: ["Beverage"],
@@ -550,7 +550,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Green Tea",
     price: 90, rating: 4.2,
-    img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500&q=85",
+    img: "https://images.pexels.com/photos/1793035/pexels-photo-1793035.jpeg?auto=compress&cs=tinysrgb&w=500",
     category: "coffee", veg: true,
     description: "Light and healthy green tea",
     tags: ["Beverage"],
@@ -558,7 +558,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Cold Brew",
     price: 180, rating: 4.5,
-    img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=85",
+    img: "https://images.pexels.com/photos/4057693/pexels-photo-4057693.jpeg?auto=compress&cs=tinysrgb&w=500",
     category: "coffee", veg: true,
     description: "Slow-steeped cold brew coffee",
     tags: ["Beverage"],
@@ -566,7 +566,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Mocha",
     price: 170, rating: 4.4,
-    img: "https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?w=500&q=85",
+    img: "https://images.pexels.com/photos/585735/pexels-photo-585735.jpeg?auto=compress&cs=tinysrgb&w=500",
     category: "coffee", veg: true,
     description: "Espresso with rich chocolate and milk",
     tags: ["Beverage"],
@@ -574,7 +574,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Iced Coffee",
     price: 150, rating: 4.3,
-    img: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=500&q=85",
+    img: "https://images.pexels.com/photos/2638019/pexels-photo-2638019.jpeg?auto=compress&cs=tinysrgb&w=500",
     category: "coffee", veg: true,
     description: "Chilled black coffee over ice",
     tags: ["Beverage"],
@@ -582,7 +582,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Chamomile Tea",
     price: 100, rating: 4.2,
-    img: "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=500&q=85",
+    img: "https://images.pexels.com/photos/1417945/pexels-photo-1417945.jpeg?auto=compress&cs=tinysrgb&w=500",
     category: "coffee", veg: true,
     description: "Soothing chamomile flower tea",
     tags: ["Beverage"],
@@ -590,7 +590,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Filter Coffee",
     price: 70, rating: 4.6,
-    img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=85",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/South_Indian_filter_coffee.jpg",
     category: "coffee", veg: true,
     description: "Traditional South Indian filter coffee",
     tags: ["Beverage"],
@@ -600,7 +600,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Ice Cream",
     price: 80, rating: 4.5,
-    img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500&q=85",
+    img: "https://images.pexels.com/photos/1352278/pexels-photo-1352278.jpeg?auto=compress&cs=tinysrgb&w=500",
     category: "desserts", veg: true,
     description: "Creamy scoops of your favourite flavour",
     tags: ["Veg", "Dessert"],
@@ -616,7 +616,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Cheesecake",
     price: 180, rating: 4.6,
-    img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=500&q=85",
+    img: "https://images.pexels.com/photos/1126359/pexels-photo-1126359.jpeg?auto=compress&cs=tinysrgb&w=500",
     category: "desserts", veg: true,
     description: "New York style cheesecake with berry coulis",
     tags: ["Veg", "Dessert"],
@@ -648,7 +648,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Kheer",
     price: 100, rating: 4.5,
-    img: "https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=500&q=85",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Kheer.jpg",
     category: "desserts", veg: true,
     description: "Creamy rice pudding with cardamom",
     tags: ["Veg", "Dessert"],
@@ -656,7 +656,7 @@ export const menuItems: MenuItem[] = [
   {
     name: "Tiramisu",
     price: 200, rating: 4.7,
-    img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=500&q=85",
+    img: "https://images.pexels.com/photos/6880219/pexels-photo-6880219.jpeg?auto=compress&cs=tinysrgb&w=500",
     category: "desserts", veg: true,
     description: "Classic Italian coffee dessert",
     tags: ["Veg", "Dessert"],
