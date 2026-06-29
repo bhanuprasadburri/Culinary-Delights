@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { categories, menuItems } from "@/data/menuData";
+import { menuImgSrc } from "@/utils/imgSrc";
 import { useCart } from "@/store/cartStore";
 import { useUser } from "@/store/userStore";
 import {
@@ -125,7 +126,7 @@ export default function OrderMenuPage() {
                   >
                     <div className="relative overflow-hidden h-44">
                       <img
-                        src={item.img}
+                        src={menuImgSrc(item.img)}
                         alt={item.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         onError={(e) => {

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
+import { menuImgSrc } from "@/utils/imgSrc";
 import {
   User, Mail, Phone, MapPin, Edit3, Save, X, ShoppingBag,
   CalendarDays, Heart, LogOut, Camera, Shield, Bell, CreditCard,
@@ -393,7 +394,7 @@ export default function ProfilePage() {
                   <div key={f.name} className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow group">
                     <div className="relative h-36 overflow-hidden">
                       <img
-                        src={f.img} alt={f.name}
+                        src={menuImgSrc(f.img)} alt={f.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         onError={(e) => { (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400"; }}
                       />

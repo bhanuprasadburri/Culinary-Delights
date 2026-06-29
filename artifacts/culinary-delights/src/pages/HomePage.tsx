@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { Star, Clock, Truck, ShieldCheck, ChevronRight, Leaf, ChefHat, Award } from "lucide-react";
+import { menuImgSrc } from "@/utils/imgSrc";
 
 const heroImg = "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1400&q=80";
 
@@ -130,7 +131,7 @@ export default function HomePage() {
             {specials.map((s) => (
               <div key={s.name} className="relative rounded-2xl overflow-hidden shadow-md group cursor-pointer">
                 <img
-                  src={s.img} alt={s.name}
+                  src={menuImgSrc(s.img)} alt={s.name}
                   className="w-full h-60 object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />

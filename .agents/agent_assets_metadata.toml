@@ -1,8 +1,451 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "e5qMX-MUSw6D7KR1FLfJc"
 uri = "file://artifacts/culinary-delights-deck/public/hero-food.png"
 type = "image"
 title = "generated_image"
+
+[[outputs]]
+id = "iBISo83EL-MUME7mijPXl"
+uri = "file://attached_assets/stock_images/veg-spring-roll.jpg"
+type = "image"
+title = "vegetable spring rolls crispy golden fried Asian"
+
+[[outputs]]
+id = "rog4j_ARmjBOVbo8w6ROw"
+uri = "file://attached_assets/stock_images/paneer-tikka.jpg"
+type = "image"
+title = "paneer tikka grilled cottage cheese Indian appetizer platter"
+
+[[outputs]]
+id = "Vkgk73EtpOHZfcaXcL6yr"
+uri = "file://attached_assets/stock_images/gobi-manchurian.jpg"
+type = "image"
+title = "cauliflower gobi manchurian Indo Chinese spicy sauce"
+
+[[outputs]]
+id = "dFb1TY2kxmaESLt8T2gYn"
+uri = "file://attached_assets/stock_images/cheese-balls.jpg"
+type = "image"
+title = "fried cheese balls golden crispy appetizer"
+
+[[outputs]]
+id = "AxDm13GfrFmWmjS736OWV"
+uri = "file://attached_assets/stock_images/mushroom-tikka.jpg"
+type = "image"
+title = "mushroom skewer grilled tikka Indian"
+
+[[outputs]]
+id = "pA3a7BPAVRqZn7hL0pe4Y"
+uri = "file://attached_assets/stock_images/crispy-corn.jpg"
+type = "image"
+title = "crispy corn kernels fried spicy bowl Indian snack"
+
+[[outputs]]
+id = "TMIygZgZUfHxR9jn4UgfJ"
+uri = "file://attached_assets/stock_images/aloo-tikki.jpg"
+type = "image"
+title = "aloo tikki potato patty Indian street food chaat"
+
+[[outputs]]
+id = "t1rhPIIFmadYa_Ueqt8WW"
+uri = "file://attached_assets/stock_images/hara-bhara-kabab.jpg"
+type = "image"
+title = "spinach green herb vegetable patty kebab"
+
+[[outputs]]
+id = "Zzraegcfh17zYkNsO2c64"
+uri = "file://attached_assets/stock_images/veg-nachos.jpg"
+type = "image"
+title = "loaded nachos salsa cheese dip tortilla chips"
+
+[[outputs]]
+id = "cnc_AIwo7LUooQ9_v5oH4"
+uri = "file://attached_assets/stock_images/dahi-puri.jpg"
+type = "image"
+title = "dahi puri Indian street food yogurt chutney"
+
+[[outputs]]
+id = "YTBmf3vfW7Q6dYt7xre4e"
+uri = "file://attached_assets/stock_images/mutton-kebab.jpg"
+type = "image"
+title = "seekh kebab mutton skewer charcoal grill Indian"
+
+[[outputs]]
+id = "xmwyMsZo5VVj_LBKfTQiF"
+uri = "file://attached_assets/stock_images/chicken-lollipop.jpg"
+type = "image"
+title = "chicken lollipop Indian appetizer fried drumstick"
+
+[[outputs]]
+id = "ZwUdQIokn3VQPrXghJMtv"
+uri = "file://attached_assets/stock_images/chicken-tikka.jpg"
+type = "image"
+title = "chicken tikka grilled tandoori marinade Indian"
+
+[[outputs]]
+id = "aeY9h-IqM8U0fjPxCdAZ9"
+uri = "file://attached_assets/stock_images/chicken-65.jpg"
+type = "image"
+title = "chicken 65 spicy deep fried Indian curry leaves"
+
+[[outputs]]
+id = "vqB5JFAFHzlfsAe437k1K"
+uri = "file://attached_assets/stock_images/fish-fry.jpg"
+type = "image"
+title = "fish fry crispy golden fried coastal Indian spiced"
+
+[[outputs]]
+id = "SmwqunVtUZWAmhnSeoY7z"
+uri = "file://attached_assets/stock_images/tandoori-chicken.jpg"
+type = "image"
+title = "tandoori chicken half roasted red spices Indian clay oven"
+
+[[outputs]]
+id = "L6lakIKp2kszmPrlxHuBO"
+uri = "file://attached_assets/stock_images/prawn-koliwada.jpg"
+type = "image"
+title = "fried prawns shrimp crispy batter appetizer"
+
+[[outputs]]
+id = "yOEE8TlqyhBQdjNMV5OkK"
+uri = "file://attached_assets/stock_images/chicken-wings.jpg"
+type = "image"
+title = "buffalo chicken wings glazed spicy sauce plate"
+
+[[outputs]]
+id = "BQKYqE_CGTc2X_uv8n3Nc"
+uri = "file://attached_assets/stock_images/seekh-kabab.jpg"
+type = "image"
+title = "lamb seekh kebab skewer minced meat grill"
+
+[[outputs]]
+id = "OA4nuNFNKaO3S9jS1LmXh"
+uri = "file://attached_assets/stock_images/egg-devil.jpg"
+type = "image"
+title = "deviled egg appetizer crispy fried spiced"
+
+[[outputs]]
+id = "YNJOXucDnFAUZzpoTMg6x"
+uri = "file://attached_assets/stock_images/paneer-biryani.jpg"
+type = "image"
+title = "paneer biryani Indian cottage cheese rice saffron"
+
+[[outputs]]
+id = "M-tdNgseA0CWN1EHGxBD1"
+uri = "file://attached_assets/stock_images/veg-biryani.jpg"
+type = "image"
+title = "vegetable biryani basmati rice Indian colorful"
+
+[[outputs]]
+id = "Q4QVSH-mwCRv5Y0dPeFda"
+uri = "file://attached_assets/stock_images/soya-biryani.jpg"
+type = "image"
+title = "soya chunks biryani rice Indian protein"
+
+[[outputs]]
+id = "fj_J6JybC4_Xo5WFMVfHR"
+uri = "file://attached_assets/stock_images/jeera-rice.jpg"
+type = "image"
+title = "jeera rice cumin basmati bowl Indian"
+
+[[outputs]]
+id = "jeNGf2kf0jHjOEXBkRFk6"
+uri = "file://attached_assets/stock_images/spinach-rice.jpg"
+type = "image"
+title = "spinach palak rice green Indian"
+
+[[outputs]]
+id = "QnFPRPva3Vos-HlD_MlZu"
+uri = "file://attached_assets/stock_images/peas-pulao.jpg"
+type = "image"
+title = "green peas rice pulao matar Indian"
+
+[[outputs]]
+id = "8ZjX6eqD6Our6nk43CR4y"
+uri = "file://attached_assets/stock_images/corn-biryani.jpg"
+type = "image"
+title = "sweet corn vegetable rice biryani bowl"
+
+[[outputs]]
+id = "Zm00EFv7_0L3MI-nwSOnO"
+uri = "file://attached_assets/stock_images/curd-rice.jpg"
+type = "image"
+title = "curd rice yogurt South Indian bowl"
+
+[[outputs]]
+id = "MwXwMJDVyszkDEQfutMBj"
+uri = "file://attached_assets/stock_images/chicken-biryani.jpg"
+type = "image"
+title = "chicken biryani saffron basmati rice Indian dum"
+
+[[outputs]]
+id = "IiSKqUe37lKlk9242Uv8Z"
+uri = "file://attached_assets/stock_images/mutton-biryani.jpg"
+type = "image"
+title = "mutton biryani slow cooked Indian spiced rice"
+
+[[outputs]]
+id = "WWhZSA3zNAy9-ycu_rNAS"
+uri = "file://attached_assets/stock_images/hyderabadi-biryani.jpg"
+type = "image"
+title = "hyderabadi biryani dum pot layered rice"
+
+[[outputs]]
+id = "5Lj1GpAgTTI5MXXBlgoW9"
+uri = "file://attached_assets/stock_images/prawn-biryani.jpg"
+type = "image"
+title = "prawn shrimp biryani rice Indian"
+
+[[outputs]]
+id = "UdV3kTVZU2NpBvE5TSffi"
+uri = "file://attached_assets/stock_images/lamb-biryani.jpg"
+type = "image"
+title = "lamb biryani tender meat spiced aromatic rice"
+
+[[outputs]]
+id = "Itymp7JjL7sWVE9wADcs2"
+uri = "file://attached_assets/stock_images/egg-biryani.jpg"
+type = "image"
+title = "egg biryani boiled eggs rice Indian"
+
+[[outputs]]
+id = "HZzTLxNqDeib4LjPTBz-6"
+uri = "file://attached_assets/stock_images/chicken-dum-biryani.jpg"
+type = "image"
+title = "chicken dum biryani sealed pot slow cooked"
+
+[[outputs]]
+id = "zPI8ZxdJZTGMj3y1PQ6Hg"
+uri = "file://attached_assets/stock_images/crab-biryani.jpg"
+type = "image"
+title = "crab seafood biryani Indian coastal rice"
+
+[[outputs]]
+id = "LLN8fxJWIRyFbuVjk3lk1"
+uri = "file://attached_assets/stock_images/keema-biryani.jpg"
+type = "image"
+title = "keema minced meat spiced biryani rice"
+
+[[outputs]]
+id = "XQd5EmHMncthhZSwIdA3A"
+uri = "file://attached_assets/stock_images/margherita-pizza.jpg"
+type = "image"
+title = "margherita pizza wood fired mozzarella cheese fresh basil"
+
+[[outputs]]
+id = "tdI7U3tzP7rcIlHe6e-r1"
+uri = "file://attached_assets/stock_images/french-fries.jpg"
+type = "image"
+title = "golden french fries crispy salted potato"
+
+[[outputs]]
+id = "Mfw8V1J8A6OxV25dWd2vc"
+uri = "file://attached_assets/stock_images/chicken-burger.jpg"
+type = "image"
+title = "crispy chicken burger juicy patty lettuce tomato bun"
+
+[[outputs]]
+id = "PxpQyfvB6bDscIuz-Xx_s"
+uri = "file://attached_assets/stock_images/club-sandwich.jpg"
+type = "image"
+title = "club sandwich triple decker toasted layers"
+
+[[outputs]]
+id = "F11FtFz0CnOc1AqO-EGhL"
+uri = "file://attached_assets/stock_images/veg-burger.jpg"
+type = "image"
+title = "veggie burger plant patty fresh vegetables bun"
+
+[[outputs]]
+id = "uUN98cNknxSjZ1zkDOU2r"
+uri = "file://attached_assets/stock_images/peri-peri-fries.jpg"
+type = "image"
+title = "spicy peri peri seasoned fries bowl"
+
+[[outputs]]
+id = "YiUZTA5_vrdolIxqcuqWa"
+uri = "file://attached_assets/stock_images/chicken-wrap.jpg"
+type = "image"
+title = "grilled chicken wrap tortilla burrito garlic mayo"
+
+[[outputs]]
+id = "pTmyg_VwkNOcsvDXTlH1D"
+uri = "file://attached_assets/stock_images/pasta-arrabiata.jpg"
+type = "image"
+title = "pasta arrabiata spicy tomato sauce Italian"
+
+[[outputs]]
+id = "05q757lGKX5hXaPJLyNwK"
+uri = "file://attached_assets/stock_images/hotdog.jpg"
+type = "image"
+title = "hotdog grilled sausage bun mustard ketchup"
+
+[[outputs]]
+id = "vsGHKHRmbKemt0voQNWVj"
+uri = "file://attached_assets/stock_images/loaded-nachos.jpg"
+type = "image"
+title = "loaded nachos cheese jalapeno salsa guacamole"
+
+[[outputs]]
+id = "mfEqyz3OGTemZHnwoHsE4"
+uri = "file://attached_assets/stock_images/coca-cola.jpg"
+type = "image"
+title = "coca cola cold can glass ice dark background"
+
+[[outputs]]
+id = "i2kEeOosBWd3ZfafOy4SO"
+uri = "file://attached_assets/stock_images/orange-juice.jpg"
+type = "image"
+title = "fresh squeezed orange juice glass bright citrus"
+
+[[outputs]]
+id = "MQpxNdacdB-rwM88enPxo"
+uri = "file://attached_assets/stock_images/vanilla-milkshake.jpg"
+type = "image"
+title = "vanilla milkshake thick creamy glass whipped cream"
+
+[[outputs]]
+id = "ayunQqBKVgaPR0BzAyXJo"
+uri = "file://attached_assets/stock_images/pepsi.jpg"
+type = "image"
+title = "pepsi cola cold drink can glass ice"
+
+[[outputs]]
+id = "YvBPmu8YrckFdAGg9Xtrx"
+uri = "file://attached_assets/stock_images/watermelon-juice.jpg"
+type = "image"
+title = "fresh watermelon juice red glass summer drink"
+
+[[outputs]]
+id = "eA-YLMdu0nmUNrOzyXn2Q"
+uri = "file://attached_assets/stock_images/mango-lassi.jpg"
+type = "image"
+title = "mango lassi Indian yogurt drink glass"
+
+[[outputs]]
+id = "9qvR_q6Mf9m0PG5usD98r"
+uri = "file://attached_assets/stock_images/mint-limeade.jpg"
+type = "image"
+title = "mint lime cooler mojito glass green refreshing drink"
+
+[[outputs]]
+id = "XKQu5FrUWFvAbpiNtNvZS"
+uri = "file://attached_assets/stock_images/rose-sherbat.jpg"
+type = "image"
+title = "pink rose drink sherbat floral Indian cold"
+
+[[outputs]]
+id = "lJiVjKAhaTfdPKzKAM0U_"
+uri = "file://attached_assets/stock_images/cappuccino.jpg"
+type = "image"
+title = "cappuccino coffee cup foam latte art"
+
+[[outputs]]
+id = "pOs7b_yFK5Wh3suqug6nD"
+uri = "file://attached_assets/stock_images/espresso.jpg"
+type = "image"
+title = "espresso shot small cup strong Italian coffee"
+
+[[outputs]]
+id = "m-d0M6_YfXGFundhXjwy6"
+uri = "file://attached_assets/stock_images/cafe-latte.jpg"
+type = "image"
+title = "cafe latte barista art milk foam swirl"
+
+[[outputs]]
+id = "E7OSZllmL692bG9bW3cDt"
+uri = "file://attached_assets/stock_images/masala-tea.jpg"
+type = "image"
+title = "masala chai spiced Indian tea cup hot"
+
+[[outputs]]
+id = "OCKxSD5ZUid9KBZoamOlN"
+uri = "file://attached_assets/stock_images/green-tea.jpg"
+type = "image"
+title = "green tea hot cup healthy herbal leaves"
+
+[[outputs]]
+id = "GT6LFDoNkmfTITz9tnwlr"
+uri = "file://attached_assets/stock_images/cold-brew.jpg"
+type = "image"
+title = "cold brew iced coffee glass cold slow steep"
+
+[[outputs]]
+id = "3XOqMyvWRzxbyNzWoSWVq"
+uri = "file://attached_assets/stock_images/mocha.jpg"
+type = "image"
+title = "mocha coffee chocolate espresso milk whipped cream"
+
+[[outputs]]
+id = "DeH1CIZYgMVYsJaPuRsKI"
+uri = "file://attached_assets/stock_images/iced-coffee.jpg"
+type = "image"
+title = "iced coffee cold glass black ice straw"
+
+[[outputs]]
+id = "sAe3OKp_909pftpYkJLBS"
+uri = "file://attached_assets/stock_images/chamomile-tea.jpg"
+type = "image"
+title = "chamomile tea herbal flower cup calming"
+
+[[outputs]]
+id = "AiGD-OMZcvuyemJuJd7ab"
+uri = "file://attached_assets/stock_images/filter-coffee.jpg"
+type = "image"
+title = "South Indian filter coffee traditional steel glass"
+
+[[outputs]]
+id = "MZElNqImH9b_wuc-5jXkZ"
+uri = "file://attached_assets/stock_images/ice-cream.jpg"
+type = "image"
+title = "ice cream scoops colorful waffle cone"
+
+[[outputs]]
+id = "3i4t5UW-XVbQf8fXOKw1g"
+uri = "file://attached_assets/stock_images/gulab-jamun.jpg"
+type = "image"
+title = "gulab jamun Indian sweet syrup rose water bowl"
+
+[[outputs]]
+id = "kNZ8pzNZVbekCKdVi3vRI"
+uri = "file://attached_assets/stock_images/cheesecake.jpg"
+type = "image"
+title = "cheesecake slice berry coulis New York style"
+
+[[outputs]]
+id = "iQX-qfMp2xoxD7dHG_O2M"
+uri = "file://attached_assets/stock_images/brownie-sundae.jpg"
+type = "image"
+title = "brownie sundae warm chocolate ice cream scoop"
+
+[[outputs]]
+id = "ftZUS1fYcnDB5RwestE1L"
+uri = "file://attached_assets/stock_images/fruit-salad.jpg"
+type = "image"
+title = "fresh fruit salad colorful bowl seasonal"
+
+[[outputs]]
+id = "_fgFCCG-vUSWJ3sfvV7b-"
+uri = "file://attached_assets/stock_images/jalebi.jpg"
+type = "image"
+title = "jalebi Indian sweet spiral crispy sugar syrup orange"
+
+[[outputs]]
+id = "mdhfw5CTd6D-TFkqiOGZO"
+uri = "file://attached_assets/stock_images/tiramisu.jpg"
+type = "image"
+title = "tiramisu Italian coffee dessert mascarpone layers"
+
+[[outputs]]
+id = "_YwRnIQuWKXL3MggyfLmZ"
+uri = "file://attached_assets/stock_images/mango-kulfi.jpg"
+type = "image"
+title = "mango kulfi Indian ice cream stick traditional"
+
+[[outputs]]
+id = "bZrUcvkoK8q9kZaJUWcc0"
+uri = "file://attached_assets/stock_images/ras-malai.jpg"
+type = "image"
+title = "ras malai Indian sweet soft cheese cream saffron"
